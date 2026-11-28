@@ -148,6 +148,7 @@ export function Landing() {
   const s = useStore(),
     [category, setCategory] = useState("All");
   const [revealed, setRevealed] = useState(false);
+  const startGuide = useRef<HTMLElement>(null);
   const heroCopy = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!heroCopy.current || !window.IntersectionObserver) return;
@@ -156,6 +157,7 @@ export function Landing() {
       (item) => item.removeAttribute("data-entering"),
     );
     for (const item of heroCopy.current.children) observer.observe(item);
+    startGuide.current?.querySelectorAll(":scope > div > *").forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
   const videoStage = useRef<HTMLDivElement>(null);
@@ -280,7 +282,7 @@ export function Landing() {
           ))}
         </div>
       </section>
-      <section className="wrap start-guide" aria-labelledby="access-title">
+      <section ref={startGuide} className="wrap start-guide" aria-labelledby="access-title">
         <div>
           <p className="overline">Account access</p>
           <h2 id="access-title">Start with your campus account.</h2>

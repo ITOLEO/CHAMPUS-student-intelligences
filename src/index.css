@@ -2126,12 +2126,17 @@ footer {
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .landing-hero-content > [data-entering] {
+  .landing-hero-content > [data-entering],
+  .start-guide > div > [data-entering] {
     animation: statement-rise 650ms ease-out backwards;
   }
+  .start-guide h2[data-entering],
   .landing-hero-content > h1[data-entering] { animation-delay: 50ms; }
+  .start-guide p:not(.overline)[data-entering],
   .landing-hero-content > .landing-lede[data-entering] { animation-delay: 100ms; }
+  .start-guide a[data-entering],
   .landing-hero-content > .hero-buttons[data-entering] { animation-delay: 150ms; }
+  .start-guide a[data-entering]:focus-visible,
   .landing-hero-content > .hero-buttons:focus-within { animation: none; }
   .statement-revealed h2 { animation: statement-rise 800ms ease-out both; }
   .statement-revealed p { animation: statement-rise 850ms 100ms ease-out both; }
