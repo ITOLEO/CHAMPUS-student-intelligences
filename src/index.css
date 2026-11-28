@@ -3589,6 +3589,21 @@ nav.feature-related {
   outline-offset: -4px;
   outline: 3px solid white;
 }
+@media (hover: hover) and (pointer: fine) {
+  .related-track:has(.related-sequence a:hover) {
+    animation-play-state: paused;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .related-sequence img,
+  .card-img img {
+    transition: transform 360ms ease-out;
+  }
+  .related-sequence a:hover img,
+  .card-img:hover img {
+    transform: scale(1.065);
+  }
+}
 @keyframes related-scroll {
   to {
     transform: translateX(-50%);
