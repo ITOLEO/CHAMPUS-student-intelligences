@@ -1,3 +1,4 @@
+import { Topography } from "../components/Topography";
 import { WorkflowGuide } from "../components/WorkflowGuide";
 import { downwardReveal } from "../components/downwardReveal";
 import { featureGroups, featurePath } from "../components/features";
@@ -205,6 +206,8 @@ export function Landing() {
     let frame = 0;
     function paint() {
       frame = 0;
+      const inset = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * .55)));
+      stage!.style.setProperty("--block-progress", String(inset));
       const edge = header!.getBoundingClientRect().bottom;
       const span = Math.max(1, edge * 1.5);
       const progress = Math.max(
@@ -241,6 +244,7 @@ export function Landing() {
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="hero-stage" ref={videoStage}>
+          <Topography />
           <video
             className="hero-motion"
             autoPlay
@@ -252,10 +256,10 @@ export function Landing() {
             muted
             playsInline
             aria-label="Animated CHAMPUS logo"
-            poster="/media/champus-intro.webp"
+            poster="/media/champus-contour.webp"
           >
-            <source src="/media/champus-clean-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
-            <source src="/media/champus-clean-1080.mp4" type="video/mp4" />
+            <source src="/media/champus-contour-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
+            <source src="/media/champus-contour-1080.mp4" type="video/mp4" />
           </video>
           {playback !== "playing" && (
             <button className="btn hero-play" type="button" onClick={() => {
