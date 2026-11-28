@@ -61,6 +61,8 @@ function WorkspaceChapter({
 }) {
   const [primary, ...related] = group.features;
   const Icon = primary.icon;
+  const photo = group.image === "venture-workshop" ? "food-photography" : group.image;
+  const [preview, setPreview] = useState(false);
   const chapter = useRef<HTMLElement>(null);
   const [count, setCount] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -77,7 +79,8 @@ function WorkspaceChapter({
         setPlaying(true);
         const start = performance.now();
         const tick = (now: number) => {
-          const next = Math.floor((now - start) / 11);
+          const duration = length * 11 + 500;
+          const next = Math.floor(((now - start) / duration) * length);
           setCount(next >= length ? null : next);
           if (next < length) frame = requestAnimationFrame(tick);
         };
@@ -137,15 +140,20 @@ function WorkspaceChapter({
           ))}
         </div>
       </div>
-      <img
-        src={illustration(
-          group.image === "venture-workshop" ? "food-photography" : group.image,
+      <div className="chapter-media"
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "touch" && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches)
+            setPreview(true);
+        }}
+        onPointerLeave={() => setPreview(false)}
+        onPointerCancel={() => setPreview(false)}
+      >
+        <img src={illustration(photo)} alt="" loading="lazy" />
+        {preview && (
+          <video src={`/media/${photo}-loop.mp4`} poster={illustration(photo)}
+            autoPlay muted loop playsInline aria-hidden="true" />
         )}
-        alt=""
-        loading="lazy"
-        width={960}
-        height={640}
-      />
+      </div>
     </article>
   );
 }

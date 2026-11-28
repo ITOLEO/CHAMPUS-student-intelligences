@@ -2142,14 +2142,31 @@ footer {
   gap: clamp(32px, 10vw, 165px);
   align-items: center;
 }
-.landing-chapter > img {
+.landing-chapter > .chapter-media {
   width: 100%;
   height: auto;
   aspect-ratio: 1.26;
-  object-fit: cover;
+  position: relative;
+  overflow: hidden;
   border-radius: clamp(16px, 2vw, 32px);
 }
-.landing-chapter:nth-child(even) > img {
+.chapter-media > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chapter-media {
+    transition: scale 550ms ease, translate 550ms ease;
+  }
+  .chapter-media:hover {
+    scale: 1.02;
+    translate: 3px -3px;
+  }
+}
+.landing-chapter:nth-child(even) > .chapter-media {
   grid-area: 1 / 1;
 }
 .landing-chapter:nth-child(even) .landing-chapter-content {
@@ -2685,11 +2702,11 @@ footer {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .landing-chapter:nth-child(even) > img,
+  .landing-chapter:nth-child(even) > .chapter-media,
   .landing-chapter:nth-child(even) .landing-chapter-content {
     grid-area: auto;
   }
-  .landing-chapter > img {
+  .landing-chapter > .chapter-media {
     order: -1;
     aspect-ratio: 1.7;
   }
@@ -3341,8 +3358,8 @@ button.demo-exit {
   .landing-chapter:nth-child(even) {
     --chapter-entry: clamp(-100px, -7vw, -32px);
   }
-  .landing-chapter[data-playing] > img {
-    animation: chapter-entry 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .landing-chapter[data-playing] > .chapter-media {
+    animation: chapter-entry 1150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   @keyframes chapter-entry {
     from {
