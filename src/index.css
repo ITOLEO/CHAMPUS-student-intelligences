@@ -1987,23 +1987,25 @@ footer {
   margin-top: calc(-1 * var(--header-height));
   height: 100dvh;
   isolation: isolate;
-  background: #fff;
-  clip-path: inset(0 calc(var(--block-progress, 0) * 4%) 0 round calc(var(--block-progress, 0) * 32px));
+  background: radial-gradient(ellipse at center, #e4e9fc, #d7def3);
+  clip-path: inset(var(--block-top, 0px) calc(var(--block-progress, 0) * 2%) 0 round calc(var(--block-progress, 0) * 24px));
+}
+.hero-introduction {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 .hero-contours { position: absolute; inset: 0; width: 100%; height: 100%; }
-body:has(.landing-page) .public-header:not([data-blue-nav]) {
-  background: rgba(255,255,255,.79);
-  border-bottom-color: transparent;
-  backdrop-filter: blur(5px);
-}
-:root[data-theme="dark"] body:has(.landing-page) .public-header:not([data-blue-nav]) {
-  background: rgba(27,37,55,.91);
-} 
-.hero-stage video {
+.hero-introduction .landing-hero-content {
   position: relative;
   pointer-events: none;
-  mix-blend-mode: multiply;
 }
+.hero-introduction .hero-buttons a { pointer-events: auto; }
+.public-header[data-hero-overlay]:not([data-blue-nav]) {
+  background: color-mix(in srgb, transparent var(--hero-overlay), var(--surface));
+  border-bottom-color: transparent;
+}
+.hero-stage video { pointer-events: none; }
 .hero-stage .hero-motion {
   display: block;
   width: min(100%, calc(100cqh * 16 / 9));
@@ -2015,7 +2017,7 @@ body:has(.landing-page) .public-header:not([data-blue-nav]) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-stage .hero-motion[data-playing] {
-    animation: hero-zoom 7s ease-in-out;
+    animation: hero-zoom 11.65s ease-in-out;
   }
   @keyframes hero-zoom {
     0%, 100% { transform: scale(1); }

@@ -202,9 +202,14 @@ export function Landing() {
     let frame = 0;
     function paint() {
       frame = 0;
-      const inset = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * .55)));
-      stage!.style.setProperty("--block-progress", String(inset));
       const edge = header!.getBoundingClientRect().bottom;
+      const travel = Math.min(window.innerHeight * 0.18, 144);
+      const scroll = Math.max(0, window.scrollY);
+      const inset = Math.min(1, scroll / travel);
+      stage!.style.setProperty("--block-progress", String(inset));
+      stage!.style.setProperty("--block-top", (Math.min(scroll, travel) + (edge + 8) * inset) + "px");
+      header!.style.setProperty("--hero-overlay", ((1 - inset) * 100) + "%");
+      header!.setAttribute("data-hero-overlay", "");
       const span = Math.max(1, edge * 1.5);
       const progress = Math.max(
         0,
@@ -228,6 +233,8 @@ export function Landing() {
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
       header.style.removeProperty("--landing-blue");
+      header.style.removeProperty("--hero-overlay");
+      header.removeAttribute("data-hero-overlay");
       header.removeAttribute("data-blue-nav");
       header.removeAttribute("data-blue-ink");
     };
@@ -240,7 +247,6 @@ export function Landing() {
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="hero-stage" ref={videoStage}>
-          <Topography />
           <video
             className="hero-motion"
             autoPlay
@@ -249,33 +255,36 @@ export function Landing() {
             muted
             playsInline
             aria-label="Animated CHAMPUS logo"
-            poster="/media/champus-contour.webp"
+            poster="/media/champus-intro.webp"
           >
-            <source src="/media/champus-contour-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
-            <source src="/media/champus-contour-1080.mp4" type="video/mp4" />
+            <source src="/media/champus-clean-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
+            <source src="/media/champus-clean-1080.mp4" type="video/mp4" />
           </video>
         </div>
-        <div ref={heroCopy} className="wrap landing-hero-content">
-          <p className="overline">Agile curriculum platform</p>
-          <h1 id="landing-title">
-            From learning
-            <br />
-            <em>to opportunity.</em>
-          </h1>
-          <p className="landing-lede">
-            Build a course project around a workplace challenge and refine it with lecturer feedback.
-          </p>
-          <div className="hero-buttons">
-            <Link
-              className="btn primary"
-              to={s.sessionUser ? "/status" : "/sign-in"}
-            >
-              <GraduationCap size={18} />{" "}
-              {s.sessionUser ? "Check status" : "Sign in to your workspace"}
-            </Link>
-            <Link className="view-all" to="/programs">
-              Explore the course guide
-            </Link>
+        <div className="hero-introduction">
+          <Topography />
+          <div ref={heroCopy} className="wrap landing-hero-content">
+            <p className="overline">Agile curriculum platform</p>
+            <h1 id="landing-title">
+              From learning
+              <br />
+              <em>to opportunity.</em>
+            </h1>
+            <p className="landing-lede">
+              Build a course project around a workplace challenge and refine it with lecturer feedback.
+            </p>
+            <div className="hero-buttons">
+              <Link
+                className="btn primary"
+                to={s.sessionUser ? "/status" : "/sign-in"}
+              >
+                <GraduationCap size={18} />{" "}
+                {s.sessionUser ? "Check status" : "Sign in to your workspace"}
+              </Link>
+              <Link className="view-all" to="/programs">
+                Explore the course guide
+              </Link>
+            </div>
           </div>
         </div>
       </section>
