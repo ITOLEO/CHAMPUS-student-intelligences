@@ -1971,12 +1971,13 @@ footer {
 }
 
 /* Public introduction */
-.landing-hero > img {
+.landing-hero > .hero-motion {
   display: block;
   width: 100%;
   height: clamp(200px, 30vw, 490px);
-  object-fit: cover;
-  object-position: 50% 44%;
+  object-fit: contain;
+  object-position: center;
+  background: var(--surface);
 }
 .landing-hero-content {
   text-align: center;
