@@ -2088,25 +2088,27 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 1.2vw, 16px);
-  max-width: 32rem;
 }
 .brief-sequence figure { margin: 0; }
 .brief-sequence img {
   display: block;
   width: 100%;
-  aspect-ratio: 1.9;
+  aspect-ratio: 2.2;
   border-radius: 8px;
   object-fit: cover;
 }
 .brief-sequence figcaption {
-  margin-top: 6px;
+  margin-top: 8px;
+  text-align: center;
   color: var(--ink);
   font-size: .86rem;
   font-weight: 600;
 }
 .landing-statement h2 {
   font-size: clamp(2rem, 3.4vw, 3.25rem);
-  max-width: 20ch;
+  margin-inline: auto;
+  max-width: 23ch;
+  text-align: center;
   text-wrap: balance;
 }
 .landing-statement p,
@@ -2115,6 +2117,9 @@ footer {
   max-width: 53ch;
   font-size: clamp(1.06rem, 1.5vw, 1.38rem);
   color: var(--dim);
+}
+.landing-statement > div > p {
+  max-width: none;
 }
 /* The folder faces overlap at rest and separate inside a stable hover area. */
 .workspace-folders {
