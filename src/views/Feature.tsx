@@ -1,4 +1,5 @@
-import { ArrowRight, Check, Compass } from "lucide-react";
+import { WorkflowGuide, featureEntry } from "../components/WorkflowGuide";
+import { ArrowRight, Compass } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { featureGroups, featurePath } from "../components/features";
 import { Empty, Notice } from "../components/Layout";
@@ -38,45 +39,14 @@ export function FeaturePage() {
           </div>
           <h1 className="page-title">{feature.title}</h1>
           <p className="lede">{feature.description}</p>
-          <Link
-            className="btn primary"
-            to={
-              ["program-guide", "opportunity-hub"].includes(feature.id)
-                ? feature.route
-                : "/sign-in?next=" + encodeURIComponent(feature.route)
-            }
-          >
-            {feature.id === "opportunity-hub"
-              ? "Browse opportunities"
-              : feature.id === "program-guide"
-                ? "Open course guide"
-                : "Sign in to continue"}
+          <Link className="btn primary" to={featureEntry(feature).to}>
+            {featureEntry(feature).label}
             <ArrowRight size={17} />
           </Link>
         </div>
         <img src={illustration(group.image)} alt="" />
       </div>
-      <section className="feature-instructions">
-        <h2>How it works</h2>
-        <ol>
-          {feature.steps.map((step) => (
-            <li key={step}>
-              <Check size={19} />
-              <span>{step}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="feature-example">
-        <div>
-          <h2>In practice</h2>
-          <p>{feature.example}</p>
-        </div>
-        <div>
-          <h2>What you get</h2>
-          <p>{feature.result}</p>
-        </div>
-      </section>
+      <WorkflowGuide key={feature.id} choices={group.features} initial={feature} detail />
       <nav aria-label="Related features" className="feature-related">
         <h2>
           <Compass size={19} /> Explore related features
