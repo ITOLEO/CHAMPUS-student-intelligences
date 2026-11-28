@@ -2147,6 +2147,16 @@ footer {
   left: 14px;
   pointer-events: none;
 }
+.workspace-folders a:nth-child(1) .window-dots i:not(:nth-child(1)),
+.workspace-folders a:nth-child(2) .window-dots i:not(:nth-child(2)),
+.workspace-folders a:nth-child(3) .window-dots i:not(:nth-child(3)) {
+  display: none;
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .workspace-folders:not(:hover):not(:focus-within) a:last-child .window-dots i {
+    display: block;
+  }
+}
 .workspace-folders a::before {
   content: "";
   position: absolute;
