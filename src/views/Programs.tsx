@@ -88,17 +88,25 @@ export function Programs() {
       )}
       {selected ? (
         <div className="course-spread">
-          <nav aria-label="Courses">
-            {program.courses.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={selected.id === c.id}
-                onClick={() => setParams({ program: program.id, course: c.id })}
-              >
-                {c.title}
-              </button>
-            ))}
+          <nav className="course-tree" aria-label="Courses">
+            <details open key={program.id}>
+              <summary>Courses</summary>
+              <ul>
+                {program.courses.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      aria-pressed={selected.id === c.id}
+                      onClick={() =>
+                        setParams({ program: program.id, course: c.id })
+                      }
+                    >
+                      {c.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </nav>
           <article className="panel course-detail">
             <p className="overline">CHAMPUS practice</p>

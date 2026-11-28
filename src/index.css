@@ -3084,3 +3084,50 @@ button.demo-exit {
   border: 0;
   font-weight: 600;
 }
+
+.course-spread .course-tree {
+  display: block;
+  width: min(100%, 260px);
+  padding: 8px;
+  background: #fff;
+  color: #243247;
+  border: 1px solid #d8deeb;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.course-tree summary {
+  padding: 9px 6px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.course-tree ul { margin: 0; padding: 0; list-style: none; }
+.course-tree li { position: relative; padding-left: 32px; }
+.course-tree li::before, .course-tree li::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  border-left: 1.5px solid #939bad;
+  pointer-events: none;
+}
+.course-tree li:not(:last-child)::before { bottom: 0; }
+.course-tree li::after {
+  width: 14px;
+  height: 50%;
+  border-bottom: 1.5px solid #939bad;
+  border-bottom-left-radius: 10px;
+}
+.course-spread .course-tree button {
+  min-height: 36px;
+  width: 100%;
+  padding: 6px 8px;
+  color: #243247;
+  font-size: inherit;
+}
+.course-spread .course-tree button:hover { background: #f3f5fb; }
+.course-spread .course-tree button[aria-pressed="true"] { background: #edf0ff; color: #374ab6; }
+@media (prefers-reduced-motion: no-preference) {
+  .course-tree details[open] ul { animation: reveal-course-branches 400ms ease-out; }
+  @keyframes reveal-course-branches { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+}
+@media (max-width: 760px) { .course-spread .course-tree { width: 100%; } }
