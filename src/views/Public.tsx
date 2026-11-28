@@ -5,6 +5,8 @@ import { HoverPhoto } from "../components/HoverPhoto";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
+  FolderOpen,
+  ChevronDown,
   GraduationCap,
   Search,
   SlidersHorizontal,
@@ -128,16 +130,36 @@ function WorkspaceChapter({
         </p>
         <h2>{typed(primary.title, 0)}</h2>
         <p>{typed(primary.description, primary.title.length)}</p>
-        <Link className="feature-action" to={featurePath(primary.id)}>
-          Explore {primary.title}
-        </Link>
-        <div className="chapter-links">
-          {related.map((feature) => (
-            <Link key={feature.id} to={featurePath(feature.id)}>
-              {feature.title}
+        {group.id === "industry" ? (
+          <details className="industry-folder">
+            <summary>
+              <FolderOpen size={21} aria-hidden="true" />
+              Explore {primary.title}
+              <ChevronDown size={17} aria-hidden="true" />
+            </summary>
+            <nav aria-label="Industry Desk">
+              {group.features.map((feature) => (
+                <Link key={feature.id} to={featurePath(feature.id)}>
+                  <feature.icon size={17} aria-hidden="true" />
+                  {feature.title}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        ) : (
+          <>
+            <Link className="feature-action" to={featurePath(primary.id)}>
+              Explore {primary.title}
             </Link>
-          ))}
-        </div>
+            <div className="chapter-links">
+              {related.map((feature) => (
+                <Link key={feature.id} to={featurePath(feature.id)}>
+                  {feature.title}
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
       </div>
       <HoverPhoto photo={photo} className="chapter-media" lazy />
     </article>
