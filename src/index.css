@@ -2039,13 +2039,61 @@ footer {
   font-size: clamp(1.06rem, 1.5vw, 1.38rem);
   color: var(--dim);
 }
-.workspace-index {
-  border-left: 1px solid var(--line);
-  padding: 12px 0 12px clamp(22px, 3.5vw, 60px);
+/* The folder faces overlap at rest and separate inside a stable hover area. */
+.workspace-folders {
   display: grid;
-  gap: 4px;
+  align-content: center;
+  gap: 20px;
+  width: min(100%, 260px);
+  padding: 16px 10px;
+  justify-self: center;
 }
-.workspace-index a,
+.workspace-folders a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 16px;
+  border: 1px solid #aab0b9;
+  border-radius: 3px 10px 10px;
+  background: linear-gradient(#f3f4f5, #d9dde2);
+  box-shadow: 0 4px 9px #20283617;
+  color: #263044;
+  font-weight: 620;
+  text-decoration: none;
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms;
+}
+.workspace-folders a::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  width: 36%;
+  height: 10px;
+  background: #b8bdc5;
+  border-radius: 7px 12px 0 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-folders:not(:hover):not(:focus-within) a:first-child {
+    transform: translate(8px, 61px) rotate(4deg);
+  }
+  .workspace-folders:not(:hover):not(:focus-within) a:last-child {
+    transform: translate(-8px, -61px) rotate(-4deg);
+  }
+  .workspace-folders a:hover { box-shadow: 0 6px 16px #20283632; }
+}
+@keyframes statement-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .statement-revealed h2 { animation: statement-rise 800ms ease-out both; }
+  .statement-revealed p { animation: statement-rise 850ms 100ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-folders a { transition: none; }
+}
 .guide-choices button {
   display: flex;
   align-items: center;
@@ -2055,12 +2103,10 @@ footer {
   text-decoration: none;
   color: var(--ink);
 }
-.workspace-index svg,
 .guide-panel-heading svg {
   color: var(--indigo);
   flex-shrink: 0;
 }
-.workspace-index a:hover,
 .landing-directory a:hover {
   text-decoration: underline;
   color: var(--indigo);

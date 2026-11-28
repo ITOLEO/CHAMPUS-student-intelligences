@@ -215,7 +215,20 @@ function WorkspaceChapter({
 export function Landing() {
   const s = useStore(),
     [category, setCategory] = useState("All");
+  const [revealed, setRevealed] = useState(false);
   const statement = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = statement.current;
+    if (!heading || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setRevealed(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(heading);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const heading = statement.current;
     const header = document.querySelector<HTMLElement>("header.public-header");
@@ -295,7 +308,7 @@ export function Landing() {
       </section>
       <section id="how-it-works" className="wrap landing-story">
         <div className="landing-statement">
-          <div>
+          <div className={revealed ? "statement-revealed" : undefined}>
             <h2 ref={statement}>
               What students learn should connect to what they do.
             </h2>
@@ -306,12 +319,12 @@ export function Landing() {
               step and choose which suggestion to discuss with their lecturer.
             </p>
           </div>
-          <nav className="workspace-index" aria-label="Explore workspaces">
+          <nav className="workspace-folders" aria-label="Explore workspaces">
             {featureGroups.map(({ id, title, features }) => {
               const Icon = features[0].icon;
               return (
                 <Link key={id} to={featurePath(features[0].id)}>
-                  <Icon size={23} />
+                  <Icon size={20} />
                   {title}
                 </Link>
               );
