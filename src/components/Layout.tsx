@@ -24,10 +24,75 @@ import { Brand } from "./Navigation";
 export function Footer() {
   const { user } = useStore();
   const onIntroduction = useLocation().pathname === "/";
+  const directory = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = directory.current;
+    if (!nav || !window.IntersectionObserver || !Element.prototype.animate)
+      return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+    const running = new Set<Animation>();
+    let previousY = window.scrollY;
+    let previousTime = performance.now();
+    let rate = 1;
+    function followScroll() {
+      const now = performance.now();
+      const speed =
+        Math.abs(window.scrollY - previousY) / Math.max(16, now - previousTime);
+      rate = Math.min(3.5, 1 + speed * 0.6);
+      previousY = window.scrollY;
+      previousTime = now;
+      running.forEach((animation) => animation.updatePlaybackRate(rate));
+    }
+    const observer = new IntersectionObserver((entries) => {
+      let order = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        for (const line of entry.target.querySelectorAll("h2, li")) {
+          const animation = line.animate(
+            [
+              { opacity: 0, transform: "translateY(10px) scale(.98)" },
+              { opacity: 1, transform: "none" },
+            ],
+            {
+              duration: 190,
+              delay: order++ * 24,
+              easing: "ease-out",
+              fill: "backwards",
+            },
+          );
+          animation.playbackRate =
+            performance.now() - previousTime < 180 ? rate : 1;
+          running.add(animation);
+          animation.onfinish = () => running.delete(animation);
+        }
+      }
+    });
+    nav
+      .querySelectorAll(":scope > div")
+      .forEach((column) => observer.observe(column));
+    const stop = () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", followScroll);
+      running.forEach((animation) => animation.cancel());
+      running.clear();
+    };
+    window.addEventListener("scroll", followScroll, { passive: true });
+    motion.addEventListener("change", stop);
+    return () => {
+      stop();
+      motion.removeEventListener("change", stop);
+    };
+  }, [onIntroduction]);
   return (
     <footer>
       {onIntroduction && (
-        <nav className="landing-directory wrap" aria-label="Feature directory">
+        <nav
+          ref={directory}
+          className="landing-directory wrap"
+          aria-label="Feature directory"
+        >
           {featureGroups.map((group) => (
             <div key={group.id}>
               <h2>{group.title}</h2>
@@ -341,11 +406,14 @@ export function Card({ row }: { row: Listing }) {
   useEffect(() => {
     const node = card.current;
     if (!node || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      node.dataset.revealed = "true";
-      observer.disconnect();
-    }, {threshold: 0.08});
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        node.dataset.revealed = "true";
+        observer.disconnect();
+      },
+      { threshold: 0.08 },
+    );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -355,7 +423,6 @@ export function Card({ row }: { row: Listing }) {
     <article className="opp-card" ref={card}>
       <Link
         className="card-img"
-
         to={"/opportunities/" + row.id}
         aria-label={"View " + o.title}
       >
