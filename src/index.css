@@ -2108,6 +2108,13 @@ footer {
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .landing-hero-content > [data-entering] {
+    animation: statement-rise 650ms ease-out backwards;
+  }
+  .landing-hero-content > h1[data-entering] { animation-delay: 50ms; }
+  .landing-hero-content > .landing-lede[data-entering] { animation-delay: 100ms; }
+  .landing-hero-content > .hero-buttons[data-entering] { animation-delay: 150ms; }
+  .landing-hero-content > .hero-buttons:focus-within { animation: none; }
   .statement-revealed h2 { animation: statement-rise 800ms ease-out both; }
   .statement-revealed p { animation: statement-rise 850ms 100ms ease-out both; }
 }

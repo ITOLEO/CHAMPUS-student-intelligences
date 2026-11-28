@@ -148,6 +148,16 @@ export function Landing() {
   const s = useStore(),
     [category, setCategory] = useState("All");
   const [revealed, setRevealed] = useState(false);
+  const heroCopy = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!heroCopy.current || !window.IntersectionObserver) return;
+    const observer = downwardReveal(
+      (item) => item.setAttribute("data-entering", ""),
+      (item) => item.removeAttribute("data-entering"),
+    );
+    for (const item of heroCopy.current.children) observer.observe(item);
+    return () => observer.disconnect();
+  }, []);
   const videoStage = useRef<HTMLDivElement>(null);
   const statement = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -214,7 +224,7 @@ export function Landing() {
             src="/media/champus-intro-4k.mp4"
           />
         </div>
-        <div className="wrap landing-hero-content">
+        <div ref={heroCopy} className="wrap landing-hero-content">
           <p className="overline">Agile curriculum platform</p>
           <h1 id="landing-title">
             From learning
