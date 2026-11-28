@@ -1972,6 +1972,7 @@ footer {
 
 /* Public introduction */
 .hero-stage {
+  overflow: clip;
   width: 100%;
   height: calc(100vh - var(--header-height));
   height: calc(100dvh - var(--header-height));
@@ -1988,6 +1989,15 @@ footer {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent),
     linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
   mask-composite: intersect;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage .hero-motion {
+    animation: hero-zoom 13.933s ease-in-out infinite;
+  }
+  @keyframes hero-zoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+  }
 }
 .landing-hero-content {
   text-align: center;
