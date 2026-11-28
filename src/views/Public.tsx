@@ -1,6 +1,6 @@
 import { featureGroups, featurePath } from "../components/features";
 import { illustration } from "../data/assets";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ListChecks,
@@ -118,6 +118,100 @@ function WorkflowGuide() {
   );
 }
 
+function WorkspaceChapter({
+  group,
+}: {
+  group: (typeof featureGroups)[number];
+}) {
+  const [primary, ...related] = group.features;
+  const Icon = primary.icon;
+  const chapter = useRef<HTMLElement>(null);
+  const [count, setCount] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const length = primary.title.length + primary.description.length;
+  useEffect(() => {
+    if (!chapter.current || !window.IntersectionObserver || !window.matchMedia)
+      return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        setPlaying(true);
+        const start = performance.now();
+        const tick = (now: number) => {
+          const next = Math.floor((now - start) / 11);
+          setCount(next >= length ? null : next);
+          if (next < length) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.08 },
+    );
+    setCount(0);
+    observer.observe(chapter.current);
+    const stop = () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      setCount(null);
+      setPlaying(false);
+    };
+    motion.addEventListener("change", stop);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", stop);
+    };
+  }, [length]);
+  function typed(text: string, offset: number) {
+    if (count === null) return text;
+    return (
+      <span className="chapter-type">
+        <span>{text}</span>
+        <span aria-hidden="true">
+          {text.slice(0, Math.max(0, count - offset))}
+        </span>
+      </span>
+    );
+  }
+  return (
+    <article
+      className="landing-chapter"
+      ref={chapter}
+      data-playing={playing || undefined}
+    >
+      <div className="landing-chapter-content">
+        <p className="overline">
+          <Icon size={17} /> {group.title}
+        </p>
+        <h2>{typed(primary.title, 0)}</h2>
+        <p>{typed(primary.description, primary.title.length)}</p>
+        <Link className="feature-action" to={featurePath(primary.id)}>
+          Explore {primary.title}
+        </Link>
+        <div className="chapter-links">
+          {related.map((feature) => (
+            <Link key={feature.id} to={featurePath(feature.id)}>
+              {feature.title}
+            </Link>
+          ))}
+        </div>
+      </div>
+      <img
+        src={illustration(
+          group.image === "venture-workshop" ? "food-photography" : group.image,
+        )}
+        alt=""
+        loading="lazy"
+        width={960}
+        height={640}
+      />
+    </article>
+  );
+}
+
 export function Landing() {
   const s = useStore(),
     [category, setCategory] = useState("All");
@@ -184,42 +278,9 @@ export function Landing() {
           </nav>
         </div>
         <div className="landing-workflow">
-          {featureGroups.map((group) => {
-            const [primary, ...related] = group.features;
-            const Icon = primary.icon;
-            return (
-              <article className="landing-chapter" key={group.id}>
-                <div className="landing-chapter-content">
-                  <p className="overline">
-                    <Icon size={17} /> {group.title}
-                  </p>
-                  <h2>{primary.title}</h2>
-                  <p>{primary.description}</p>
-                  <Link className="feature-action" to={featurePath(primary.id)}>
-                    Explore {primary.title}
-                  </Link>
-                  <div className="chapter-links">
-                    {related.map((feature) => (
-                      <Link key={feature.id} to={featurePath(feature.id)}>
-                        {feature.title}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-                <img
-                  src={illustration(
-                    group.image === "venture-workshop"
-                      ? "food-photography"
-                      : group.image,
-                  )}
-                  alt=""
-                  loading="lazy"
-                  width={960}
-                  height={640}
-                />
-              </article>
-            );
-          })}
+          {featureGroups.map((group) => (
+            <WorkspaceChapter key={group.id} group={group} />
+          ))}
         </div>
       </section>
       <section className="wrap start-guide" aria-labelledby="access-title">

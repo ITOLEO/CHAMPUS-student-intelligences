@@ -3254,3 +3254,37 @@ button.demo-exit {
     display: none;
   }
 }
+
+.landing-workflow {
+  overflow-x: clip;
+}
+.chapter-type {
+  display: grid;
+}
+.chapter-type > span {
+  grid-area: 1 / 1;
+}
+.chapter-type > span:first-child {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-chapter {
+    --chapter-entry: clamp(32px, 7vw, 100px);
+  }
+  .landing-chapter:nth-child(even) {
+    --chapter-entry: clamp(-100px, -7vw, -32px);
+  }
+  .landing-chapter[data-playing] > img {
+    animation: chapter-entry 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes chapter-entry {
+    from {
+      opacity: 0;
+      transform: translateX(var(--chapter-entry)) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
