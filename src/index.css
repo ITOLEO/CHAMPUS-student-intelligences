@@ -2060,7 +2060,28 @@ footer {
   line-height: 1.06;
   color: var(--ink);
 }
+.brief-sequence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 16px);
+  max-width: 32rem;
+}
+.brief-sequence figure { margin: 0; }
+.brief-sequence img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.9;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.brief-sequence figcaption {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 600;
+}
 .landing-statement h2 {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
   max-width: 20ch;
   text-wrap: balance;
 }

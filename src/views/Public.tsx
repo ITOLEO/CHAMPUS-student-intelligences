@@ -277,8 +277,7 @@ export function Landing() {
             <em>to opportunity.</em>
           </h1>
           <p className="landing-lede">
-            Connect a workplace need to your course. Practise it through a
-            project that fits your goal, then use lecturer feedback to improve.
+            Build a course project around a workplace challenge and refine it with lecturer feedback.
           </p>
           <div className="hero-buttons">
             <Link
@@ -298,14 +297,23 @@ export function Landing() {
         <div className="landing-statement">
           <div className={revealed ? "statement-revealed" : undefined}>
             <h2 ref={statement}>
-              What students learn should connect to what they do.
+              Industry briefs in the classroom
             </h2>
             <p>
-              Partners describe changes in the workplace. Teachers connect those
-              needs to course outcomes. Students practise, submit evidence, and
-              learn from feedback. A student can ask the AI advisor for a next
-              step and choose which suggestion to discuss with their lecturer.
+              Lecturers turn partner briefs into projects. Students submit their work for feedback.
             </p>
+            <div className="brief-sequence">
+              {[
+                ["industry-needs", "Partner brief"],
+                ["course-practice", "Course project"],
+                ["evidence-review", "Lecturer feedback"],
+              ].map(([image, label]) => (
+                <figure key={image}>
+                  <img src={`/images/features/${image}.webp`} alt="" loading="lazy" />
+                  <figcaption>{label}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
           <nav className="workspace-folders" aria-label="Explore workspaces">
             {featureGroups.map(({ id, title, features }) => {
@@ -328,11 +336,9 @@ export function Landing() {
       <section ref={startGuide} className="wrap start-guide" aria-labelledby="access-title">
         <div>
           <p className="overline">Account access</p>
-          <h2 id="access-title">Start with your campus account.</h2>
+          <h2 id="access-title">Your campus account</h2>
           <p>
-            Your CHAMPUS contact arranges your workspace. Students receive a
-            program and cohort before they sign in. Your lecturer connects
-            practice to the courses you take.
+            Your campus assigns your program and cohort before you sign in.
           </p>
           <Link
             className="btn primary"
@@ -343,11 +349,9 @@ export function Landing() {
         </div>
         <div>
           <p className="overline">Program guide</p>
-          <h2>One course, different goals.</h2>
+          <h2>Choose a practice project</h2>
           <p>
-            A developer can build an issue queue. A photographer can build a
-            proof gallery. Both can demonstrate the same web development
-            outcome. Explore nine BIZAI practice guides and the campus programs.
+            Learn web development by building an issue tracker or a photo gallery.
           </p>
           <Link className="feature-action" to="/programs">
             Explore programs and courses
