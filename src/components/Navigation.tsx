@@ -29,9 +29,11 @@ import { featureGroups, featurePath } from "./features";
 export function Brand({
   to = "/",
   compact = false,
+  transparent = false,
 }: {
   to?: string;
   compact?: boolean;
+  transparent?: boolean;
 }) {
   const { pathname } = useLocation();
   return (
@@ -59,7 +61,7 @@ export function Brand({
             : "CHAMPUS home"
       }
     >
-      <img src="/champus.svg" alt="" width="35" height="35" />
+      <img src={transparent ? "/champus-mark.svg" : "/champus.svg"} alt="" width="35" height="35" />
       {!compact && "CHAMPUS"}
     </Link>
   );
@@ -281,7 +283,7 @@ export function Header() {
     return (
       <header className="global public-header">
         <div className="bar">
-          <Brand compact />
+          <Brand compact transparent />
         </div>
       </header>
     );
@@ -291,7 +293,7 @@ export function Header() {
       className={workspace ? "global workspace-header" : "global public-header"}
     >
       <div className="bar">
-        <Brand compact to={user ? "/overview" : "/"} />
+        <Brand compact transparent={!workspace} to={user ? "/overview" : "/"} />
         {!workspace && (
           <nav aria-label="Main navigation" className="marketing-nav">
             {featureGroups.map((group) => {

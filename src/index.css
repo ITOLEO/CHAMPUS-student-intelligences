@@ -3134,6 +3134,15 @@ footer {
 .demo-picker strong {
   font-size: 1.2rem;
 }
+.public-header .marketing-nav { justify-content: center; }
+.public-header .bar > .brand { justify-self: start; }
+@media (min-width: 791px) {
+  .public-header:has(.marketing-nav) .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+    gap: clamp(12px, 2vw, 30px);
+  }
+}
 @media (max-width: 790px) {
   .public-header:has(.marketing-nav) .bar {
     display: grid;
