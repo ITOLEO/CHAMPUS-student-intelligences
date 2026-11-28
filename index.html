@@ -25,6 +25,12 @@
       #welcome[open] .welcome-stage > :nth-child(3) { animation-delay: 2s; }
       .welcome-track { width: min(190px, 48vw); height: 3px; border-radius: 3px; overflow: hidden; background: #dce1ef; }
       #welcome[open] .welcome-track::after { content: ""; display: block; height: 100%; background: #4d63e8; transform-origin: left; animation: welcome-progress 3s linear both; }
+      #welcome[open] .welcome-stage > img { animation-name: welcome-frame, welcome-turn; }
+      @keyframes welcome-turn {
+        from { transform: rotate(-12deg); }
+        65% { transform: rotate(3deg); }
+        to { transform: rotate(0); }
+      }
       @keyframes welcome-frame { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
       @keyframes welcome-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     </style>

@@ -281,7 +281,7 @@ export function Landing() {
             playsInline
             aria-label="Animated CHAMPUS logo"
             poster="/media/champus-intro.webp"
-            src="/media/champus-intro.mp4"
+            src="/media/champus-intro-4k.mp4"
           />
         </div>
         <div className="wrap landing-hero-content">
