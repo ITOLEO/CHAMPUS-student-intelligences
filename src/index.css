@@ -1988,13 +1988,24 @@ footer {
   height: 100dvh;
   isolation: isolate;
   background: radial-gradient(ellipse at center, #e4e9fc, #d7def3);
-  clip-path: inset(var(--block-top, 0px) calc(var(--block-progress, 0) * 2%) 0 round calc(var(--block-progress, 0) * 24px));
 }
-.hero-introduction {
+.hero-stage[data-video-card] {
+  clip-path: inset(calc(var(--header-height) + 72px) clamp(12px, 2vw, 40px) 0 round 24px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage[data-video-card] {
+    animation: hero-card-pop 160ms ease-out;
+  }
+  @keyframes hero-card-pop {
+    from { transform: scale(0.985); }
+    to { transform: scale(1); }
+  }
+}
+.landing-hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
 }
+.hero-introduction { position: relative; }
 .hero-contours { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-introduction .landing-hero-content {
   position: relative;
@@ -2002,7 +2013,7 @@ footer {
 }
 .hero-introduction .hero-buttons a { pointer-events: auto; }
 .public-header[data-hero-overlay]:not([data-blue-nav]) {
-  background: color-mix(in srgb, transparent var(--hero-overlay), var(--surface));
+  background: transparent;
   border-bottom-color: transparent;
 }
 .hero-stage video { pointer-events: none; }

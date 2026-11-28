@@ -203,13 +203,9 @@ export function Landing() {
     function paint() {
       frame = 0;
       const edge = header!.getBoundingClientRect().bottom;
-      const travel = Math.min(window.innerHeight * 0.18, 144);
-      const scroll = Math.max(0, window.scrollY);
-      const inset = Math.min(1, scroll / travel);
-      stage!.style.setProperty("--block-progress", String(inset));
-      stage!.style.setProperty("--block-top", (Math.min(scroll, travel) + (edge + 8) * inset) + "px");
-      header!.style.setProperty("--hero-overlay", ((1 - inset) * 100) + "%");
-      header!.setAttribute("data-hero-overlay", "");
+      const isVideoCard = window.scrollY >= 64;
+      stage!.toggleAttribute("data-video-card", isVideoCard);
+      header!.toggleAttribute("data-hero-overlay", !isVideoCard);
       const span = Math.max(1, edge * 1.5);
       const progress = Math.max(
         0,
@@ -233,7 +229,6 @@ export function Landing() {
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
       header.style.removeProperty("--landing-blue");
-      header.style.removeProperty("--hero-overlay");
       header.removeAttribute("data-hero-overlay");
       header.removeAttribute("data-blue-nav");
       header.removeAttribute("data-blue-ink");
@@ -246,6 +241,7 @@ export function Landing() {
   return (
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
+        <Topography />
         <div className="hero-stage" ref={videoStage}>
           <video
             className="hero-motion"
@@ -262,7 +258,6 @@ export function Landing() {
           </video>
         </div>
         <div className="hero-introduction">
-          <Topography />
           <div ref={heroCopy} className="wrap landing-hero-content">
             <p className="overline">Agile curriculum platform</p>
             <h1 id="landing-title">
