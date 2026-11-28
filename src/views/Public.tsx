@@ -265,8 +265,8 @@ export function Landing() {
           muted
           playsInline
           aria-label="Animated CHAMPUS logo"
-          poster="/champus.svg"
-          src="/media/champus-motion.webm"
+          poster="/media/champus-orbit.webp"
+          src="/media/champus-orbit.webm"
         />
         <div className="wrap landing-hero-content">
           <p className="overline">Agile curriculum platform</p>

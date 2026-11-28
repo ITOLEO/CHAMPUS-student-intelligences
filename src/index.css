@@ -1975,9 +1975,12 @@ footer {
   display: block;
   width: 100%;
   height: clamp(200px, 30vw, 490px);
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
-  background: var(--surface);
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--indigo) 16%, var(--surface)), transparent 78%), var(--surface);
+}
+@media (min-aspect-ratio: 4/1) {
+  .landing-hero > .hero-motion { height: 30vw; }
 }
 .landing-hero-content {
   text-align: center;
