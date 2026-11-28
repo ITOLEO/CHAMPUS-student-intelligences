@@ -3,7 +3,7 @@ import { ArrowRight, Compass } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { featureGroups, featurePath } from "../components/features";
 import { Empty, Notice } from "../components/Layout";
-import { illustration } from "../data/assets";
+import { HoverPhoto } from "../components/HoverPhoto";
 import { useStore } from "../data/store";
 
 export function FeaturePage() {
@@ -31,7 +31,7 @@ export function FeaturePage() {
     );
   const Icon = feature.icon;
   return (
-    <main id="main" className="wrap section feature-page">
+    <main id="main" className="section feature-page">
       <div className="feature-page-hero">
         <div>
           <div className="overline">
@@ -44,8 +44,9 @@ export function FeaturePage() {
             <ArrowRight size={17} />
           </Link>
         </div>
-        <img src={illustration(group.image)} alt="" />
+        <HoverPhoto photo={group.image} className="feature-photo" />
       </div>
+      <div className="wrap">
       <WorkflowGuide key={feature.id} choices={group.features} initial={feature} detail />
       <nav aria-label="Related features" className="feature-related">
         <h2>
@@ -83,6 +84,7 @@ export function FeaturePage() {
           </div>
         </div>
       </nav>
+      </div>
     </main>
   );
 }

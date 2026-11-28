@@ -1,7 +1,7 @@
 import { WorkflowGuide } from "../components/WorkflowGuide";
 import { downwardReveal } from "../components/downwardReveal";
 import { featureGroups, featurePath } from "../components/features";
-import { illustration } from "../data/assets";
+import { HoverPhoto } from "../components/HoverPhoto";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -62,7 +62,6 @@ function WorkspaceChapter({
   const [primary, ...related] = group.features;
   const Icon = primary.icon;
   const photo = group.image === "venture-workshop" ? "food-photography" : group.image;
-  const [preview, setPreview] = useState(false);
   const chapter = useRef<HTMLElement>(null);
   const [count, setCount] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -140,20 +139,7 @@ function WorkspaceChapter({
           ))}
         </div>
       </div>
-      <div className="chapter-media"
-        onPointerEnter={(event) => {
-          if (event.pointerType !== "touch" && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches)
-            setPreview(true);
-        }}
-        onPointerLeave={() => setPreview(false)}
-        onPointerCancel={() => setPreview(false)}
-      >
-        <img src={illustration(photo)} alt="" loading="lazy" />
-        {preview && (
-          <video src={`/media/${photo}-loop.mp4`} poster={illustration(photo)}
-            autoPlay muted loop playsInline aria-hidden="true" />
-        )}
-      </div>
+      <HoverPhoto photo={photo} className="chapter-media" lazy />
     </article>
   );
 }
