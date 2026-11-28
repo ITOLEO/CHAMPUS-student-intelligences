@@ -1972,6 +1972,7 @@ footer {
 
 /* Public introduction */
 .hero-stage {
+  position: relative;
   overflow: clip;
   width: 100%;
   height: calc(100vh - var(--header-height));
@@ -1991,13 +1992,20 @@ footer {
   mask-composite: intersect;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-stage .hero-motion {
-    animation: hero-zoom 13.933s ease-in-out infinite;
+  .hero-stage .hero-motion[data-playing] {
+    animation: hero-zoom 11.65s ease-in-out;
   }
   @keyframes hero-zoom {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.035); }
   }
+}
+.hero-play {
+  position: absolute;
+  bottom: 24px;
+  right: clamp(16px, 3vw, 48px);
+  background: var(--surface);
+  color: var(--ink);
 }
 .landing-hero-content {
   text-align: center;
