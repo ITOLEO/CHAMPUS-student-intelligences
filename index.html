@@ -10,8 +10,45 @@
     />
     <link rel="icon" href="/champus.svg" />
     <title>CHAMPUS | From learning to opportunity</title>
+    <style>
+      #welcome {
+        position: fixed; inset: 0; margin: 0; border: 0; padding: 0;
+        width: 100%; height: 100%; max-width: none; max-height: none;
+        background: #f7f8fc; color: #1d2b46;
+      }
+      #welcome[open] { display: grid; place-content: center; justify-items: center; gap: 24px; }
+      .welcome-stage { display: grid; place-items: center; width: 96vw; height: 80px; }
+      .welcome-stage > * { grid-area: 1 / 1; opacity: 0; }
+      .welcome-stage strong { font: 800 clamp(21px, 5vw, 48px)/1.1 system-ui, sans-serif; letter-spacing: -.035em; }
+      #welcome[open] .welcome-stage > * { animation: welcome-frame 1s ease both; }
+      #welcome[open] .welcome-stage > :nth-child(2) { animation-delay: 1s; }
+      #welcome[open] .welcome-stage > :nth-child(3) { animation-delay: 2s; }
+      .welcome-track { width: min(190px, 48vw); height: 3px; border-radius: 3px; overflow: hidden; background: #dce1ef; }
+      #welcome[open] .welcome-track::after { content: ""; display: block; height: 100%; background: #4d63e8; transform-origin: left; animation: welcome-progress 3s linear both; }
+      @keyframes welcome-frame { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
+      @keyframes welcome-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    </style>
   </head>
   <body>
+    <dialog id="welcome" aria-label="CHAMPUS Student Intelligence">
+      <div class="welcome-stage" aria-hidden="true">
+        <img src="/champus.svg" width="68" height="68" alt="" />
+        <strong>CHAMPUS</strong><strong>STUDENT INTELLIGENCE</strong>
+      </div>
+      <div class="welcome-track" aria-hidden="true"></div>
+    </dialog>
+    <script>
+      (() => {
+        const welcome = document.getElementById("welcome");
+        if (!welcome.showModal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        try {
+          if (sessionStorage.getItem("champus.welcome")) return;
+          sessionStorage.setItem("champus.welcome", "1");
+        } catch { /* Storage can be unavailable in private browsing. */ }
+        welcome.showModal();
+        setTimeout(() => welcome.close(), 3000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
