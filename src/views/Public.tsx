@@ -271,16 +271,18 @@ export function Landing() {
   return (
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
-        <video
-          className="hero-motion"
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="Animated CHAMPUS logo"
-          poster="/media/champus-orbit.webp"
-          src="/media/champus-orbit.webm"
-        />
+        <div className="hero-stage">
+          <video
+            className="hero-motion"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Animated CHAMPUS logo"
+            poster="/media/champus-intro.webp"
+            src="/media/champus-intro.mp4"
+          />
+        </div>
         <div className="wrap landing-hero-content">
           <p className="overline">Agile curriculum platform</p>
           <h1 id="landing-title">

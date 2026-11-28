@@ -1971,13 +1971,23 @@ footer {
 }
 
 /* Public introduction */
-.landing-hero > .hero-motion {
-  display: block;
+.hero-stage {
   width: 100%;
-  height: max(clamp(200px, 30vw, 490px), 24vw);
-  object-fit: cover;
-  object-position: center;
-  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--indigo) 16%, var(--surface)), transparent 78%), var(--surface);
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at center, #e4e9fc, #d7def3);
+}
+.hero-stage .hero-motion {
+  display: block;
+  width: min(100%, calc(100cqh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
 }
 .landing-hero-content {
   text-align: center;
