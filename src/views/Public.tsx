@@ -154,6 +154,7 @@ export function Landing() {
   const s = useStore(),
     [category, setCategory] = useState("All");
   const [revealed, setRevealed] = useState(false);
+  const videoStage = useRef<HTMLDivElement>(null);
   const statement = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const heading = statement.current;
@@ -166,17 +167,17 @@ export function Landing() {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    const heading = statement.current;
+    const stage = videoStage.current;
     const header = document.querySelector<HTMLElement>("header.public-header");
-    if (!heading || !header) return;
+    if (!stage || !header) return;
     let frame = 0;
     function paint() {
       frame = 0;
       const edge = header!.getBoundingClientRect().bottom;
-      const span = Math.max(1, (window.innerHeight - edge) * 0.55);
+      const span = Math.max(1, edge * 1.5);
       const progress = Math.max(
         0,
-        Math.min(1, 1 - (heading!.getBoundingClientRect().top - edge) / span),
+        Math.min(1, 1 - (stage!.getBoundingClientRect().bottom - edge) / span),
       );
       header!.style.setProperty(
         "--landing-blue",
@@ -207,7 +208,7 @@ export function Landing() {
   return (
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
-        <div className="hero-stage">
+        <div className="hero-stage" ref={videoStage}>
           <video
             className="hero-motion"
             autoPlay

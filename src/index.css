@@ -1309,7 +1309,7 @@ footer {
 
 /* Keep public and workspace navigation anchored to the same top bar. */
 :root {
-  --header-height: 72px;
+  --header-height: 60px;
   --surface: #fff;
   --nav-hover: #f0f2fc;
   scroll-padding-top: calc(var(--header-height) + 14px);
@@ -2953,7 +2953,7 @@ footer {
   .public-header:has(.marketing-nav) .bar {
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: 48px 38px;
+    grid-template-rows: 44px 36px;
     gap: 0;
   }
   .public-header:has(.marketing-nav) .marketing-nav {
@@ -2970,7 +2970,7 @@ footer {
     justify-self: end;
   }
   body:has(.public-header .marketing-nav) {
-    --header-height: 86px;
+    --header-height: 80px;
   }
   .role-menu {
     grid-template-columns: minmax(0, 1fr);
