@@ -3401,3 +3401,25 @@ nav.feature-related {
     display: none;
   }
 }
+
+.public-header[data-blue-nav] {
+  background: color-mix(in srgb, #4d63e8 var(--landing-blue), var(--surface));
+}
+.public-header[data-blue-nav] :is(.nav-search, .nav-login) {
+  border: 1px solid var(--line);
+}
+.public-header[data-blue-nav] .nav-search {
+  background: var(--surface);
+}
+.public-header[data-blue-ink] :is(.nav-text, .demo-entry, .nav-utility) {
+  color: white;
+}
+.public-header[data-blue-ink]
+  :is(.nav-text, .nav-utility):is(
+    :hover,
+    :focus-visible,
+    [aria-expanded="true"]
+  ) {
+  color: white;
+  background: rgba(20, 29, 92, 0.4);
+}

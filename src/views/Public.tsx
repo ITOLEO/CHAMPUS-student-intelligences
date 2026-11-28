@@ -215,6 +215,42 @@ function WorkspaceChapter({
 export function Landing() {
   const s = useStore(),
     [category, setCategory] = useState("All");
+  const statement = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = statement.current;
+    const header = document.querySelector<HTMLElement>("header.public-header");
+    if (!heading || !header) return;
+    let frame = 0;
+    function paint() {
+      frame = 0;
+      const edge = header!.getBoundingClientRect().bottom;
+      const span = Math.max(1, (window.innerHeight - edge) * 0.55);
+      const progress = Math.max(
+        0,
+        Math.min(1, 1 - (heading!.getBoundingClientRect().top - edge) / span),
+      );
+      header!.style.setProperty(
+        "--landing-blue",
+        (progress * 100).toFixed(1) + "%",
+      );
+      header!.toggleAttribute("data-blue-nav", progress > 0);
+      header!.toggleAttribute("data-blue-ink", progress >= 0.83);
+    }
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    }
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      header.style.removeProperty("--landing-blue");
+      header.removeAttribute("data-blue-nav");
+      header.removeAttribute("data-blue-ink");
+    };
+  }, []);
   const active = recommended(s.listings, emptyProfile);
   const chosen = active
     .filter((x) => category === "All" || x.data.category === category)
@@ -222,9 +258,16 @@ export function Landing() {
   return (
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
-        <video className="hero-motion" autoPlay loop muted playsInline
-          aria-label="Animated CHAMPUS logo" poster="/champus.svg"
-          src="/media/champus-motion.webm" />
+        <video
+          className="hero-motion"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="Animated CHAMPUS logo"
+          poster="/champus.svg"
+          src="/media/champus-motion.webm"
+        />
         <div className="wrap landing-hero-content">
           <p className="overline">Agile curriculum platform</p>
           <h1 id="landing-title">
@@ -253,7 +296,9 @@ export function Landing() {
       <section id="how-it-works" className="wrap landing-story">
         <div className="landing-statement">
           <div>
-            <h2>What students learn should connect to what they do.</h2>
+            <h2 ref={statement}>
+              What students learn should connect to what they do.
+            </h2>
             <p>
               Partners describe changes in the workplace. Teachers connect those
               needs to course outcomes. Students practise, submit evidence, and
