@@ -41,10 +41,6 @@
       (() => {
         const welcome = document.getElementById("welcome");
         if (!welcome.showModal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        try {
-          if (sessionStorage.getItem("champus.welcome")) return;
-          sessionStorage.setItem("champus.welcome", "1");
-        } catch { /* Storage can be unavailable in private browsing. */ }
         welcome.showModal();
         setTimeout(() => welcome.close(), 3000);
       })();

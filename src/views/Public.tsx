@@ -1,3 +1,4 @@
+import { downwardReveal } from "../components/downwardReveal";
 import { featureGroups, featurePath } from "../components/features";
 import { illustration } from "../data/assets";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -135,10 +136,9 @@ function WorkspaceChapter({
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) return;
     let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
+    const observer = downwardReveal(
+      () => {
+        setCount(0);
         setPlaying(true);
         const start = performance.now();
         const tick = (now: number) => {
@@ -148,9 +148,12 @@ function WorkspaceChapter({
         };
         frame = requestAnimationFrame(tick);
       },
-      { threshold: 0.08 },
+      () => {
+        cancelAnimationFrame(frame);
+        setCount(null);
+        setPlaying(false);
+      },
     );
-    setCount(0);
     observer.observe(chapter.current);
     const stop = () => {
       observer.disconnect();
@@ -220,12 +223,10 @@ export function Landing() {
   useEffect(() => {
     const heading = statement.current;
     if (!heading || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setRevealed(true);
-        observer.disconnect();
-      }
-    });
+    const observer = downwardReveal(
+      () => setRevealed(true),
+      () => setRevealed(false),
+    );
     observer.observe(heading);
     return () => observer.disconnect();
   }, []);

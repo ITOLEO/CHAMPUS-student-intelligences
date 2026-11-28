@@ -1,3 +1,4 @@
+import { downwardReveal } from "./downwardReveal";
 import { workspaceLinks } from "./workspaces";
 import { featureGroups, featurePath } from "./features";
 import { railModes } from "./Appearance";
@@ -44,29 +45,25 @@ export function Footer() {
       previousTime = now;
       running.forEach((animation) => animation.updatePlaybackRate(rate));
     }
-    const observer = new IntersectionObserver((entries) => {
-      let order = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        for (const line of entry.target.querySelectorAll("h2, li")) {
-          const animation = line.animate(
-            [
-              { opacity: 0, transform: "translateY(10px) scale(.98)" },
-              { opacity: 1, transform: "none" },
-            ],
-            {
-              duration: 190,
-              delay: order++ * 24,
-              easing: "ease-out",
-              fill: "backwards",
-            },
-          );
-          animation.playbackRate =
-            performance.now() - previousTime < 180 ? rate : 1;
-          running.add(animation);
-          animation.onfinish = () => running.delete(animation);
-        }
+    const observer = downwardReveal((column) => {
+      let order = Array.from(nav.children).indexOf(column) * 3;
+      for (const line of column.querySelectorAll("h2, li")) {
+        const animation = line.animate(
+          [
+            { opacity: 0, transform: "translateY(10px) scale(.98)" },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: 190,
+            delay: order++ * 24,
+            easing: "ease-out",
+            fill: "backwards",
+          },
+        );
+        animation.playbackRate =
+          performance.now() - previousTime < 180 ? rate : 1;
+        running.add(animation);
+        animation.onfinish = () => running.delete(animation);
       }
     });
     nav
@@ -406,13 +403,9 @@ export function Card({ row }: { row: Listing }) {
   useEffect(() => {
     const node = card.current;
     if (!node || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        node.dataset.revealed = "true";
-        observer.disconnect();
-      },
-      { threshold: 0.08 },
+    const observer = downwardReveal(
+      () => { node.dataset.revealed = "true"; },
+      () => { delete node.dataset.revealed; },
     );
     observer.observe(node);
     return () => observer.disconnect();
