@@ -2129,6 +2129,13 @@ footer {
   border-radius: 8px 15px 13px 13px;
   box-shadow: 0 4px 0 #858d97, 0 8px 14px #20283626;
 }
+.workspace-folders .window-dots {
+  position: absolute;
+  display: flex;
+  top: 15px;
+  left: 14px;
+  pointer-events: none;
+}
 .workspace-folders a::before {
   content: "";
   position: absolute;

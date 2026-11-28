@@ -315,6 +315,11 @@ export function Landing() {
               const Icon = features[0].icon;
               return (
                 <Link key={id} to={featurePath(features[0].id)}>
+                  <span className="window-dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
                   <Icon size={20} />
                   {title}
                 </Link>
