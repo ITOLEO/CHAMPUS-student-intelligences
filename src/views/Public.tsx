@@ -59,12 +59,17 @@ function WorkflowGuide() {
   return (
     <section className="guide-section wrap" aria-labelledby="guide-title">
       <h2 id="guide-title">How it works</h2>
-      <div className="workflow-guide">
+      <div className="workflow-window">
         <div
-          className="guide-choices"
+          className="guide-choices window-bar"
           role="group"
           aria-label="Choose a feature"
         >
+          <span className="window-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
           {guideFeatures.map((feature) => {
             const FeatureIcon = feature.icon;
             return (
@@ -76,25 +81,37 @@ function WorkflowGuide() {
                 onClick={() => setSelected(feature)}
               >
                 <FeatureIcon size={20} />
-                {feature.title}
+                <span>{feature.title}</span>
               </button>
             );
           })}
         </div>
         <div id="guide-panel" className="guide-panel" aria-live="polite">
-          <div className="guide-panel-heading">
-            <Icon size={24} />
-            <h3>{selected.title}</h3>
+          <div className="guide-column">
+            <small>Feature overview</small>
+            <div className="guide-panel-heading">
+              <Icon size={24} />
+              <h3>{selected.title}</h3>
+            </div>
+            <p>{selected.description}</p>
+            <p>{selected.example}</p>
           </div>
-          <p>{selected.description}</p>
-          <ol>
-            {selected.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <Link className="feature-action" to={featurePath(selected.id)}>
-            <ListChecks size={17} /> Explore {selected.title}
-          </Link>
+          <div className="guide-column">
+            <small>Workflow</small>
+            <h3>How to use it</h3>
+            <ol>
+              {selected.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <details key={selected.id}>
+              <summary>What to expect</summary>
+              <p>{selected.result}</p>
+            </details>
+            <Link className="feature-action" to={featurePath(selected.id)}>
+              <ListChecks size={17} /> Explore {selected.title}
+            </Link>
+          </div>
         </div>
       </div>
     </section>
