@@ -99,7 +99,19 @@ test("Vercel routes verify identity, provision one role, call the model and save
       bodySent = JSON.parse(opts.body);
       return reply({
         candidates: [
-          { content: { parts: [{ text: "Test a join using two tables." }] } },
+          {
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    outside: true,
+                    language: "id",
+                    paragraphs: [],
+                  }),
+                },
+              ],
+            },
+          },
         ],
       });
     }
@@ -152,6 +164,7 @@ test("Vercel routes verify identity, provision one role, call the model and save
     (await run(advisor, { question: "What next?", includeContext: true })).code,
     200,
   );
+  assert.match(completed.answer, /di luar cakupan/);
   assert.equal(completed.status, "complete");
   assert.equal(completed.progress_snapshot.verified, 1);
   assert.match(JSON.stringify(bodySent), /Develop web apps/);

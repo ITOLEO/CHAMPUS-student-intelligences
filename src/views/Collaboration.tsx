@@ -212,17 +212,20 @@ export function Advisor() {
   const prompts =
     s.workspace === "student"
       ? [
-          "What should I practise next for my goal?",
-          "Explain one idea from my course.",
+          "Bagaimana cara melihat tugas saya?",
+          "Di mana saya bisa membaca masukan dosen?",
+          "Bagaimana cara mengirim bukti tugas?",
         ]
       : s.workspace === "campus"
         ? [
-            "Help me design an observable indicator.",
-            "How can I give specific feedback?",
+            "Bagaimana cara memantau progres kelas?",
+            "Di mana saya bisa meninjau rekomendasi mahasiswa?",
+            "Bagaimana cara meminta revisi tugas?",
           ]
         : [
-            "Turn a workplace need into a practice brief.",
-            "What evidence could show this skill?",
+            "Bagaimana cara menerbitkan kebutuhan industri?",
+            "Di mana saya bisa memperbarui profil organisasi?",
+            "Bagaimana cara melihat tanggapan kampus?",
           ];
   async function send(e: FormEvent) {
     e.preventDefault();
@@ -292,10 +295,10 @@ export function Advisor() {
         </h1>
         <p className="lede">
           {s.workspace === "student"
-            ? "Discuss a course, your goal and a next action. You choose what to send to your lecturer."
+            ? "Ask about your learning plan, submissions and feedback."
             : s.workspace === "campus"
-              ? "Develop a practice brief or ask for feedback on a teaching approach."
-              : "Translate a workplace problem into a clear skill request for the campus."}
+              ? "Ask about course practice, class progress and evidence review."
+              : "Ask about publishing needs, proposing projects and campus responses."}
         </p>
       </header>
       <div className="advisor-history" aria-label="Private conversation">
@@ -308,7 +311,7 @@ export function Advisor() {
               <p className="chat-message">{t.question}</p>
               <strong>CHAMPUS advisor</strong>
               <p className="chat-message">
-                {t.answer ||
+                {t.answer?.replace(/[*`]/g, "") ||
                   (t.status === "failed"
                     ? "A response was unavailable."
                     : "No completed reply yet.")}
@@ -382,9 +385,9 @@ export function Advisor() {
             </label>
           )}
           <small>
-            Gemini receives your question, course topics and recent replies that
-            match your sharing choices. Keep names and private records out of
-            your message. Your chat stays private inside CHAMPUS.
+            Gemini receives your question and recent replies that match your
+            sharing choices. Keep names and private records out of your message.
+            Your chat stays private inside CHAMPUS.
           </small>
         </details>
         <button className="btn primary" disabled={job.busy || !question.trim()}>
