@@ -3288,3 +3288,16 @@ button.demo-exit {
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .opp-card[data-revealed="true"] {
+    animation: opportunity-pop-in 460ms cubic-bezier(.2,.8,.25,1) backwards;
+  }
+  .opp-card[data-revealed="true"]:nth-child(3n + 2) { animation-delay: 55ms; }
+  .opp-card[data-revealed="true"]:nth-child(3n) { animation-delay: 110ms; }
+  .opp-card[data-revealed="true"]:focus-within { animation: none; }
+  @keyframes opportunity-pop-in {
+    from { opacity: 0; transform: translateY(20px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}

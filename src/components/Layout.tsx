@@ -337,10 +337,22 @@ export function SaveButton({
   );
 }
 export function Card({ row }: { row: Listing }) {
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = card.current;
+    if (!node || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      node.dataset.revealed = "true";
+      observer.disconnect();
+    }, {threshold: 0.08});
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const o = row.data,
     photo = picture(o.id);
   return (
-    <article className="opp-card">
+    <article className="opp-card" ref={card}>
       <Link
         className="card-img"
 
