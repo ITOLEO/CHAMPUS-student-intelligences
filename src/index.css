@@ -2006,7 +2006,20 @@ footer {
   isolation: isolate;
 }
 .hero-introduction { position: relative; }
-.hero-contours { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - clamp(96px, 16vw, 240px)), transparent);
+}
+.landing-hero::after {
+  content: "";
+  display: block;
+  height: clamp(36px, 6vw, 96px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+}
 .hero-introduction .landing-hero-content {
   position: relative;
   pointer-events: none;
