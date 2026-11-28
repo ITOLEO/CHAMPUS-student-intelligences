@@ -3,7 +3,7 @@ import { workspaceNames } from "../data/platform";
 import { ThemeChoices } from "./Appearance";
 import { useAppearance } from "../data/appearance";
 import { previewMode, requireDb } from "../data/client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -223,6 +223,22 @@ export function Header() {
   useEffect(() => {
     setPopup(null);
   }, [location.key]);
+  useLayoutEffect(() => {
+    if (popup !== "search") return;
+    const button = searchButton.current;
+    const panel = search.current?.form;
+    if (!button || !panel) return;
+    function align() {
+      const left = button!.getBoundingClientRect().left;
+      const viewport = document.documentElement.clientWidth;
+      const width = Math.min(390, viewport - 24, Math.max(270, viewport - left - 12));
+      panel!.style.width = width + "px";
+      panel!.style.left = Math.min(0, viewport - 12 - width - left) + "px";
+    }
+    align();
+    window.addEventListener("resize", align);
+    return () => window.removeEventListener("resize", align);
+  }, [popup]);
   useEffect(() => {
     if (popup === "search") search.current?.focus();
   }, [popup]);
@@ -398,19 +414,62 @@ export function Header() {
               <span>Feedback</span>
             </Link>
           )}
-          <button
-            ref={searchButton}
-            type="button"
-            className="nav-search"
-            aria-label="Search CHAMPUS"
-            aria-expanded={popup === "search"}
-            aria-controls="header-search"
-            onClick={() => toggle("search")}
-          >
-            <Search size={16} />
-            <span>Search</span>
-            <kbd>Ctrl K</kbd>
-          </button>
+          <div className="nav-search-anchor">
+            <button
+              ref={searchButton}
+              type="button"
+              className="nav-search"
+              aria-label="Search CHAMPUS"
+              title="Search CHAMPUS (Ctrl/Cmd K)"
+              aria-expanded={popup === "search"}
+              aria-controls="header-search"
+              onClick={() => toggle("search")}
+            >
+              <Search size={18} aria-hidden="true" />
+            </button>
+            {popup === "search" && (
+              <form
+                className="header-popup search-popup"
+                id="header-search"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setPopup(null);
+                  navigate(
+                    "/search" +
+                      (query.trim()
+                        ? "?" + new URLSearchParams({ q: query.trim() })
+                        : ""),
+                  );
+                }}
+              >
+                <label htmlFor="quick-search">Search CHAMPUS</label>
+                <div className="search-popup-row">
+                  <input
+                    ref={search}
+                    id="quick-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Skills, pages or opportunities"
+                  />
+                  <button type="submit" className="btn primary">
+                    Search
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  className="icon-btn search-close"
+                  aria-label="Close search"
+                  onClick={() => {
+                    setPopup(null);
+                    searchButton.current?.focus();
+                  }}
+                >
+                  <X size={16} />
+                </button>
+              </form>
+            )}
+          </div>
           {!workspace && (
             <button
               ref={theme}
@@ -537,48 +596,7 @@ export function Header() {
               </Link>
             </div>
           )}
-          {popup === "search" && (
-            <form
-              className="header-popup search-popup"
-              id="header-search"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setPopup(null);
-                navigate(
-                  "/search" +
-                    (query.trim()
-                      ? "?" + new URLSearchParams({ q: query.trim() })
-                      : ""),
-                );
-              }}
-            >
-              <label htmlFor="quick-search">Search CHAMPUS</label>
-              <div className="search-popup-row">
-                <input
-                  ref={search}
-                  id="quick-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Skills, pages or opportunities"
-                />
-                <button type="submit" className="btn primary">
-                  Search
-                </button>
-              </div>
-              <button
-                type="button"
-                className="icon-btn search-close"
-                aria-label="Close search"
-                onClick={() => {
-                  setPopup(null);
-                  searchButton.current?.focus();
-                }}
-              >
-                <X size={16} />
-              </button>
-            </form>
-          )}
+
         </div>
       </div>
     </header>
