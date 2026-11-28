@@ -81,14 +81,37 @@ export function FeaturePage() {
         <h2>
           <Compass size={19} /> Explore related features
         </h2>
-        {group.features
-          .filter((item) => item.id !== id)
-          .map((item) => (
-            <Link to={featurePath(item.id)} key={item.id}>
-              {item.title}
-              <ArrowRight size={15} />
-            </Link>
-          ))}
+        <div className="related-viewport" key={id}>
+          <div className="related-track">
+            {[false, true].map((copy) => (
+              <div
+                className="related-sequence"
+                key={String(copy)}
+                aria-hidden={copy || undefined}
+              >
+                {group.features
+                  .filter((item) => item.id !== id)
+                  .map((item) => (
+                    <Link
+                      to={featurePath(item.id)}
+                      key={item.id}
+                      tabIndex={copy ? -1 : undefined}
+                    >
+                      <img
+                        src={"/images/features/" + item.id + ".webp"}
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span>
+                        {item.title}
+                        <ArrowRight size={18} />
+                      </span>
+                    </Link>
+                  ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </nav>
     </main>
   );
