@@ -1999,9 +1999,6 @@ body:has(.landing-page) .public-header:not([data-blue-nav]) {
 :root[data-theme="dark"] body:has(.landing-page) .public-header:not([data-blue-nav]) {
   background: rgba(27,37,55,.91);
 } 
-.hero-stage .hero-play {
-  right: max(6%, 20px);
-}
 .hero-stage video {
   position: relative;
   pointer-events: none;
@@ -2024,13 +2021,6 @@ body:has(.landing-page) .public-header:not([data-blue-nav]) {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.035); }
   }
-}
-.hero-play {
-  position: absolute;
-  bottom: 24px;
-  right: clamp(16px, 3vw, 48px);
-  background: var(--surface);
-  color: var(--ink);
 }
 .landing-hero-content {
   text-align: center;

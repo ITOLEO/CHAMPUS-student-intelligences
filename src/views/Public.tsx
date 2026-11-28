@@ -7,8 +7,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   FolderOpen,
-  Play,
-  RotateCcw,
   ChevronDown,
   GraduationCap,
   Search,
@@ -185,8 +183,6 @@ export function Landing() {
     startGuide.current?.querySelectorAll(":scope > div > *").forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
-  const heroVideo = useRef<HTMLVideoElement>(null);
-  const [playback, setPlayback] = useState<"ready" | "playing" | "ended">("ready");
   const videoStage = useRef<HTMLDivElement>(null);
   const statement = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -248,11 +244,8 @@ export function Landing() {
           <video
             className="hero-motion"
             autoPlay
-            ref={heroVideo}
-            onPlaying={() => setPlayback("playing")}
-            onEnded={() => setPlayback("ended")}
-            onPause={(event) => setPlayback(event.currentTarget.ended ? "ended" : "ready")}
-            data-playing={playback === "playing" || undefined}
+            onPlay={(event) => event.currentTarget.setAttribute("data-playing", "")}
+            onEnded={(event) => event.currentTarget.removeAttribute("data-playing")}
             muted
             playsInline
             aria-label="Animated CHAMPUS logo"
@@ -261,17 +254,6 @@ export function Landing() {
             <source src="/media/champus-contour-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
             <source src="/media/champus-contour-1080.mp4" type="video/mp4" />
           </video>
-          {playback !== "playing" && (
-            <button className="btn hero-play" type="button" onClick={() => {
-              const video = heroVideo.current;
-              if (!video) return;
-              if (video.ended) video.currentTime = 0;
-              void video.play().catch(() => setPlayback("ready"));
-            }}>
-              {playback === "ended" ? <RotateCcw size={18} /> : <Play size={18} />}
-              {playback === "ended" ? "Replay video" : "Play video"}
-            </button>
-          )}
         </div>
         <div ref={heroCopy} className="wrap landing-hero-content">
           <p className="overline">Agile curriculum platform</p>
