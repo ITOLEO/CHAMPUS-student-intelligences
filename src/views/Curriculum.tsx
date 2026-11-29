@@ -1,5 +1,6 @@
 import { LearningMilestones } from "../components/LearningMilestones";
 import { OverviewWidgets } from "../components/OverviewWidgets";
+import { StudentStatsOrbit } from "../components/StudentStatsOrbit";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
@@ -414,7 +415,8 @@ function Board({ role, overview }: { role: Role; overview: boolean }) {
         </section>
       ) : (
         <>
-          <div className="curr-stats">
+          {overview && role === "student" && <StudentStatsOrbit courses={new Set(roster.map((r) => r.course)).size} tasks={tasks.length} artifacts={s.evidence.length} />}
+          {!(overview && role === "student") && <div className="curr-stats">
             {(industry
               ? [
                   [Radar, "Published needs", needs.length],
@@ -449,7 +451,7 @@ function Board({ role, overview }: { role: Role; overview: boolean }) {
                 </div>
               );
             })}
-          </div>
+          </div>}
           {next && (
             <section className="panel focus-task">
               <div className="overline">

@@ -1,6 +1,7 @@
 import { Demo, AccountStatus } from "./views/Access";
 import { previewMode } from "./data/client";
 import { CourseMap } from "./views/CourseMap";
+import { CharacterCatalogue, CharacterTest } from "./components/LearningCharacters";
 import { Administration } from "./views/Administration";
 import { Programs } from "./views/Programs";
 import {
@@ -187,6 +188,8 @@ function Pages() {
       "/industry": "Industry desk",
       "/settings": "Settings",
       "/plan": "My learning plan",
+      "/characters": "Learning characters",
+      "/character-test": "Character test",
       "/search": "Search",
       "/help": "Help center",
     };
@@ -344,6 +347,8 @@ function Pages() {
               </RolePage>
             }
           />
+          <Route path="/characters" element={<RolePage allowed={["student"]}><CharacterCatalogue /></RolePage>} />
+          <Route path="/character-test" element={<RolePage allowed={["student"]}><CharacterTest /></RolePage>} />
           <Route
             path="/learning-preferences"
             element={

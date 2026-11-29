@@ -2,6 +2,7 @@ import {
   BookOpen,
   Building2,
   Compass,
+  PawPrint,
   LayoutDashboard,
   BookmarkCheck,
   ClipboardList,
@@ -21,6 +22,7 @@ export const workspaceLinks: Record<
 > = {
   student: [
     ["/overview", "Overview", LayoutDashboard],
+    ["/characters", "Learning characters", PawPrint],
     ["/programs", "Course guide", School],
     ["/plan", "Learning plan", ListChecks],
     ["/course-map", "Course map", Network],
