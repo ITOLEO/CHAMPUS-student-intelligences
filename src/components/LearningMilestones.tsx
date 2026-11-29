@@ -72,6 +72,28 @@ export function LearningMilestones({ dial = false }: { dial?: boolean }) {
   const stepsDone = milestones.filter((item) => item.count > 0).length;
   const progressPercent = Math.round((stepsDone / milestones.length) * 100);
   const next = milestones.find((item) => !item.count);
+  const milestoneList = <ol className={dial ? "milestone-grid milestone-accordion" : "milestone-grid"}>
+    {milestones.map(({ title, count, icon: Icon, to, detail }, index) => dial ? (
+      <li key={title} className={index === activeMilestone ? "is-active" : ""}>
+        <button type="button" className="milestone-accordion-trigger" aria-expanded={index === activeMilestone} aria-controls={`milestone-detail-${index}`} onMouseEnter={() => setActiveMilestone(index)} onFocus={() => setActiveMilestone(index)} onClick={() => setActiveMilestone(index)}>
+          <span className="milestone-accordion-number">0{index + 1}</span>
+          <span className="milestone-accordion-icon"><Icon size={28} /></span>
+          <strong>{title}</strong>
+        </button>
+        <div id={`milestone-detail-${index}`} className="milestone-accordion-detail" aria-hidden={index !== activeMilestone}>
+          <p>{detail}</p>
+          <span>{count ? <><Check size={15} /> Reached</> : title === next?.title ? "Suggested next step" : <><Circle size={14} /> To do</>}</span>
+          {index === activeMilestone && <Link to={to}>Explore milestone</Link>}
+        </div>
+      </li>
+    ) : (
+      <li key={title} className={count ? "reached" : ""}>
+        <Icon size={20} />
+        <Link to={to}>{title}</Link>
+        <span>{count ? <><Check size={14} /> Reached</> : title === next?.title ? "Suggested next step" : <><Circle size={13} /> To do</>}</span>
+      </li>
+    ))}
+  </ol>;
   return (
     <section className="panel milestones" aria-labelledby="milestones-title">
       <div className="milestones-heading">
@@ -95,48 +117,14 @@ export function LearningMilestones({ dial = false }: { dial?: boolean }) {
           Level {stepsDone + 1} · {stepsDone * 25} XP
         </p>
       </div>
-      {dial ? <ProgressDial value={progressPercent} /> : (
-        <progress
-          aria-label="Learning milestones reached"
-          max={milestones.length}
-          value={stepsDone}
-        />
-      )}
-      <p>Earn 25 XP the first time you reach each milestone.</p>
-      <ol className={dial ? "milestone-grid milestone-accordion" : "milestone-grid"}>
-        {milestones.map(({ title, count, icon: Icon, to, detail }, index) => dial ? (
-          <li key={title} className={index === activeMilestone ? "is-active" : ""}>
-            <button type="button" className="milestone-accordion-trigger" aria-expanded={index === activeMilestone} aria-controls={`milestone-detail-${index}`} onMouseEnter={() => setActiveMilestone(index)} onFocus={() => setActiveMilestone(index)} onClick={() => setActiveMilestone(index)}>
-              <span className="milestone-accordion-number">0{index + 1}</span>
-              <span className="milestone-accordion-icon"><Icon size={28} /></span>
-              <strong>{title}</strong>
-            </button>
-            <div id={`milestone-detail-${index}`} className="milestone-accordion-detail" aria-hidden={index !== activeMilestone}>
-              <p>{detail}</p>
-              <span>{count ? <><Check size={15} /> Reached</> : title === next?.title ? "Suggested next step" : <><Circle size={14} /> To do</>}</span>
-              {index === activeMilestone && <Link to={to}>Explore milestone</Link>}
-            </div>
-          </li>
-        ) : (
-          <li key={title} className={count ? "reached" : ""}>
-            <Icon size={20} />
-            <Link to={to}>{title}</Link>
-            <span>
-              {count ? (
-                <>
-                  <Check size={14} /> Reached
-                </>
-              ) : title === next?.title ? (
-                "Suggested next step"
-              ) : (
-                <>
-                  <Circle size={13} /> To do
-                </>
-              )}
-            </span>
-          </li>
-        ))}
-      </ol>
+      {dial ? <div className="milestones-dashboard-layout">
+        <div className="milestones-dial-column"><ProgressDial value={progressPercent} /></div>
+        <div className="milestones-gallery-column"><p>Earn 25 XP the first time you reach each milestone.</p>{milestoneList}</div>
+      </div> : <>
+        <progress aria-label="Learning milestones reached" max={milestones.length} value={stepsDone} />
+        <p>Earn 25 XP the first time you reach each milestone.</p>
+        {milestoneList}
+      </>}
     </section>
   );
 }
