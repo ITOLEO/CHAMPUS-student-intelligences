@@ -1995,9 +1995,10 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   .hero-stage {
     transform-origin: center top;
-    transform: translateY(calc(var(--video-scroll, 0) * 18px)) scaleX(calc(1 - var(--video-scroll, 0) * .035)) scaleY(calc(1 - var(--video-scroll, 0) * .28));
+    transform: translateY(calc(var(--video-scroll, 0) * 18px)) scaleX(calc(1 - var(--video-scroll, 0) * .035));
+    clip-path: inset(0 0 calc(var(--video-scroll, 0) * 28%) 0 round calc(var(--video-scroll, 0) * 22px));
     border-radius: calc(var(--video-scroll, 0) * 22px);
-    will-change: transform, border-radius;
+    will-change: transform, clip-path;
   }
 }
 .landing-hero {
