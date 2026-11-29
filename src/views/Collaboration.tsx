@@ -1,3 +1,4 @@
+import { ArrowUp, LoaderCircle, SlidersHorizontal } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { requireDb } from "../data/client";
@@ -333,7 +334,6 @@ export function Advisor() {
           ))
         )}
       </div>
-      <form className="panel form chat-composer" onSubmit={send}>
         {!turns.length && (
           <div className="pills">
             {prompts.map((p) => (
@@ -348,51 +348,68 @@ export function Advisor() {
             ))}
           </div>
         )}
+      <form className="panel form chat-composer" onSubmit={send} aria-busy={job.busy}>
         <label>
           <span className="sr-only">Message</span>
           <textarea
+            rows={1}
             placeholder="Message CHAMPUS advisor…"
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              if (!job.busy && question.trim()) event.currentTarget.form?.requestSubmit();
+            }}
             required
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             maxLength={2500}
           />
         </label>
-        <details>
-          <summary>Sharing preferences</summary>
-          <label className="check-line">
-            <input
-              type="checkbox"
-              checked={withContext}
-              onChange={(e) => {
-                consent(e.target.checked);
-                if (!e.target.checked) setShareType(false);
-              }}
-            />
-            {s.workspace === "student"
-              ? "Include my goal, working preference, assigned tasks and recorded progress in this request."
-              : "Include the workplace needs visible to my account."}
-          </label>
-          {s.workspace === "student" && withContext && (
+        <div className="chat-toolbar">
+          <details>
+            <summary>
+              <SlidersHorizontal size={17} aria-hidden="true" />
+              Sharing preferences
+            </summary>
+            <div className="chat-sharing-settings">
             <label className="check-line">
               <input
                 type="checkbox"
-                checked={shareType}
-                onChange={(e) => setShareType(e.target.checked)}
+                checked={withContext}
+                onChange={(e) => {
+                  consent(e.target.checked);
+                  if (!e.target.checked) setShareType(false);
+                }}
               />
-              Also share my optional self-reported personality type as a
-              reflection prompt.
+              {s.workspace === "student"
+                ? "Include my goal, working preference, assigned tasks and recorded progress in this request."
+                : "Include the workplace needs visible to my account."}
             </label>
-          )}
-          <small>
-            Gemini receives your question and recent replies that match your
-            sharing choices. Keep names and private records out of your message.
-            Your chat stays private inside CHAMPUS.
-          </small>
-        </details>
-        <button className="btn primary" disabled={job.busy || !question.trim()}>
-          {job.busy ? "Preparing answer…" : "Send ↑"}
-        </button>
+            {s.workspace === "student" && withContext && (
+              <label className="check-line">
+                <input
+                  type="checkbox"
+                  checked={shareType}
+                  onChange={(e) => setShareType(e.target.checked)}
+                />
+                Also share my optional self-reported personality type as a
+                reflection prompt.
+              </label>
+            )}
+            <small>
+              Gemini receives your question and recent replies that match your
+              sharing choices. Keep names and private records out of your message.
+              Your chat stays private inside CHAMPUS.
+            </small>
+            </div>
+          </details>
+          <button type="submit" className="btn primary chat-send"
+            aria-label={job.busy ? "Preparing answer" : "Send message"}
+            disabled={job.busy || !question.trim()}>
+            {job.busy ? <LoaderCircle size={19} aria-hidden="true" /> : <ArrowUp size={20} aria-hidden="true" />}
+          </button>
+        </div>
+        {job.busy && <span role="status" className="sr-only">Preparing answer…</span>}
         {job.message && <Notice>{job.message}</Notice>}
       </form>
     </section>
