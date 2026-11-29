@@ -1,4 +1,3 @@
-import { Topography } from "../components/Topography";
 import { WorkflowGuide } from "../components/WorkflowGuide";
 import { downwardReveal } from "../components/downwardReveal";
 import { featureGroups, featurePath } from "../components/features";
@@ -213,7 +212,6 @@ export function Landing() {
   return (
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
-        <Topography />
         <div className="hero-scroll-track">
         <div className="hero-stage" ref={videoStage}>
           <video
