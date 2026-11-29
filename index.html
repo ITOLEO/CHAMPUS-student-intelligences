@@ -35,7 +35,7 @@
     <div id="welcome" aria-hidden="true"><img src="/champus-wordmark.png" alt=""></div>
     <script>
       const splash = document.getElementById('welcome');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) splash.remove();
+      if (location.pathname !== '/' || matchMedia('(prefers-reduced-motion: reduce)').matches) splash.remove();
       splash.addEventListener('animationend', event => {
         if (event.animationName === 'welcome-reveal') splash.remove();
       });

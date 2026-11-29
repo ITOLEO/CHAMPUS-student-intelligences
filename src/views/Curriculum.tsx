@@ -1,4 +1,5 @@
 import { LearningMilestones } from "../components/LearningMilestones";
+import { OverviewWidgets } from "../components/OverviewWidgets";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
@@ -358,6 +359,7 @@ function Board({ role, overview }: { role: Role; overview: boolean }) {
           {s.cohort || "awaiting placement"}
         </p>
       )}
+      {((overview && role === "student") || teacher) && <OverviewWidgets />}
       <nav className="action-strip" aria-label="Workspace actions">
         {role !== "industry" && (
           <Link to="/programs">
