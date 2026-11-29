@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Cloud, CloudDrizzle, CloudLightning, CloudRain, CloudSun, LocateFixed, RefreshCw, Sun } from "lucide-react";
 import { Avatar } from "./Navigation";
 import { useStore } from "../data/store";
+import { FloatingWidget } from "./FloatingWidget";
+import { StudyAudioPlayer } from "./StudyAudioPlayer";
 
 type Forecast = {
   current: { temperature_2m: number; weather_code: number };
@@ -113,13 +115,16 @@ function WeatherCard() {
   );
 }
 
-export function OverviewWidgets() {
+export function OverviewWidgets({ showMusic = false }: { showMusic?: boolean }) {
   const { profile, workspace } = useStore();
   return <div className="overview-widgets">
-    <Link to="/profile" className="overview-profile panel" aria-label="Open profile">
-      <Avatar />
-      <span><small>{workspace === "student" ? "Student profile" : "Lecturer profile"}</small><strong>{profile.name || "My profile"}</strong></span>
-    </Link>
-    <div className="overview-widgets-right"><CalendarCard /><WeatherCard /></div>
+    <div className="overview-widgets-left">
+      <FloatingWidget name="profile" className="floating-profile"><Link to="/profile" className="overview-profile panel" aria-label="Open profile"><Avatar /><span><small>{workspace === "student" ? "Student profile" : "Lecturer profile"}</small><strong>{profile.name || "My profile"}</strong></span></Link></FloatingWidget>
+      {showMusic && <FloatingWidget name="music player" className="floating-music"><StudyAudioPlayer /></FloatingWidget>}
+    </div>
+    <div className="overview-widgets-right">
+      <FloatingWidget name="calendar" className="floating-calendar"><CalendarCard /></FloatingWidget>
+      <FloatingWidget name="weather" className="floating-weather"><WeatherCard /></FloatingWidget>
+    </div>
   </div>;
 }

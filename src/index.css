@@ -1784,15 +1784,46 @@ footer {
 }
 .overview-widgets {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .84fr);
+  justify-content: space-between;
   align-items: start;
   gap: 18px;
   margin: 26px 0 30px;
 }
+.overview-widgets-left,
+.overview-widgets-right { display: grid; gap: 18px; min-width: 0; }
+.overview-widgets-left { width: min(100%, 320px); }
+.overview-widgets-right { width: min(100%, 270px); justify-self: end; }
+.floating-widget { position: relative; min-width: 0; z-index: 1; will-change: transform; }
+.floating-widget.is-dragging { z-index: 20; filter: drop-shadow(0 12px 16px rgb(10 20 45 / 18%)); }
+.floating-widget-handle {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--dim);
+  cursor: grab;
+  touch-action: none;
+}
+.floating-widget-handle:active { cursor: grabbing; }
+.floating-widget-handle:hover { color: var(--indigo); }
+.floating-calendar .floating-widget-handle,
+.floating-weather .floating-widget-handle { left: 9px; right: auto; }
+.floating-calendar .overview-calendar-head h2,
+.floating-weather .overview-weather-head h2 { padding-left: 34px; }
 .overview-profile {
+  display: block;
   position: relative;
   aspect-ratio: 1;
   min-height: 0;
+  margin: 0;
   padding: 0;
   overflow: hidden;
   text-decoration: none;
@@ -1819,11 +1850,11 @@ footer {
 }
 .overview-profile small { font-size: .75rem; }
 .overview-profile strong { font-size: 1.12rem; }
-.overview-widgets-right { display: grid; gap: 18px; min-width: 0; }
 .overview-calendar {
-  width: min(100%, 320px);
-  min-height: 320px;
+  width: 100%;
+  min-height: 0;
   margin: 0;
+  padding: 16px;
 }
 .overview-calendar-head,
 .overview-calendar-head > div,
@@ -1876,6 +1907,7 @@ footer {
 .overview-calendar-grid button.selected { background: var(--indigo); color: var(--surface); }
 .overview-calendar-foot { margin-top: 9px; color: var(--dim); font-size: .72rem; }
 .overview-weather { margin: 0; }
+.overview-weather { min-height: 390px; padding: 18px; }
 .overview-weather-head p { margin: 5px 0 0; color: var(--dim); font-size: .82rem; }
 .overview-weather-now { color: var(--ink); white-space: nowrap; }
 .overview-weather-now svg { width: 25px; color: var(--indigo); }
@@ -1885,12 +1917,12 @@ footer {
 .overview-weather-error { color: var(--dim); font-size: .78rem; }
 .overview-forecast {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 3px;
+  grid-template-columns: 1fr;
+  gap: 2px;
   padding: 12px 0;
   border-top: 1px solid var(--line);
 }
-.overview-forecast > div { display: grid; justify-items: center; gap: 7px; font-size: .72rem; }
+.overview-forecast > div { display: flex; align-items: center; justify-content: space-between; gap: 7px; min-height: 32px; font-size: .75rem; }
 .overview-forecast svg { width: 19px; height: 19px; color: var(--indigo); }
 .overview-forecast span { color: var(--dim); }
 .overview-weather > small { color: var(--dim); font-size: .65rem; }
@@ -1972,19 +2004,37 @@ footer {
 .study-player-volume { gap: 8px; color: var(--dim); }
 .study-player-volume input { width: clamp(70px, 11vw, 135px) !important; }
 .study-player-volume output { min-width: 36px; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.floating-music .study-player {
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+}
+.floating-music .study-player-art { min-height: 44px; height: 44px; border-radius: 10px; }
+.floating-music .study-player-art svg { width: 22px; }
+.floating-music .study-player-title { align-items: flex-start; flex-wrap: wrap; gap: 3px; padding-right: 30px; }
+.floating-music .study-player-title h2 { font-size: .95rem; }
+.floating-music .study-player-title p { font-size: .7rem; }
+.floating-music .study-player-upload { font-size: .72rem; }
+.floating-music .study-player-seek { margin-top: 10px; }
+.floating-music .study-player-controls { flex-wrap: wrap; gap: 2px; }
+.floating-music .study-player-transport button { width: 30px; height: 30px; }
+.floating-music .study-player-transport .study-player-play { width: 36px; height: 36px; }
+.floating-music .study-player-volume { flex: 1; }
+.floating-music .study-player-volume input { width: 75px !important; }
 @media (max-width: 650px) {
   .study-player { grid-template-columns: 1fr; }
   .study-player-art { min-height: 125px; }
   .study-player-controls { flex-wrap: wrap; }
+  .floating-music .study-player { grid-template-columns: 44px minmax(0, 1fr); }
+  .floating-music .study-player-art { min-height: 44px; }
 }
-@media (max-width: 750px) {
-  .overview-widgets { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .overview-calendar { min-height: 0; }
-}
-@media (max-width: 560px) {
+@media (max-width: 650px) {
   .overview-widgets { grid-template-columns: 1fr; }
-  .overview-profile { width: min(100%, 320px); }
-  .overview-calendar { width: min(100%, 320px); }
+  .overview-widgets-left,
+  .overview-widgets-right { width: min(100%, 320px); }
+  .overview-widgets-right { justify-self: start; }
 }
 .milestones-heading {
   display: flex;

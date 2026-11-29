@@ -1,6 +1,5 @@
 import { LearningMilestones } from "../components/LearningMilestones";
 import { OverviewWidgets } from "../components/OverviewWidgets";
-import { StudyAudioPlayer } from "../components/StudyAudioPlayer";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
@@ -360,8 +359,7 @@ function Board({ role, overview }: { role: Role; overview: boolean }) {
           {s.cohort || "awaiting placement"}
         </p>
       )}
-      {((overview && role === "student") || teacher) && <OverviewWidgets />}
-      {overview && role === "student" && <StudyAudioPlayer />}
+      {((overview && role === "student") || teacher) && <OverviewWidgets showMusic={overview && role === "student"} />}
       <nav className="action-strip" aria-label="Workspace actions">
         {role !== "industry" && (
           <Link to="/programs">
