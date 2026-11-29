@@ -206,6 +206,7 @@ export function Landing() {
     <main id="main" className="landing-page">
       <section className="landing-hero" aria-labelledby="landing-title">
         <Topography />
+        <div className="hero-scroll-track">
         <div className="hero-stage" ref={videoStage}>
           <video
             className="hero-motion"
@@ -220,6 +221,7 @@ export function Landing() {
             <source src="/media/champus-clean-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
             <source src="/media/champus-clean-1080.mp4" type="video/mp4" />
           </video>
+        </div>
         </div>
         <div className="hero-introduction">
           <div ref={heroCopy} className="wrap landing-hero-content">

@@ -11,11 +11,19 @@
     <link rel="icon" href="/champus-a-favicon.png" />
     <title>CHAMPUS | From learning to opportunity</title>
     <style>
-      #welcome{position:fixed;inset:0;margin:0;width:100%;height:100%;background:#f7f8fc;overflow:hidden;z-index:9999;display:grid;place-items:center;transition:opacity 1.25s ease;}
-      #welcome video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center;}
-      #welcome.is-exiting{opacity:0;pointer-events:none;}
-      #welcome.is-exiting video{transform:scale(1.55);opacity:0;transition:transform 1.25s cubic-bezier(.2,.75,.25,1),opacity 1.25s ease-in;}
-      @media(prefers-reduced-motion:reduce){#welcome.is-exiting video{transition:none}}
+      #welcome {
+        position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+        overflow: hidden; pointer-events: none; background: white;
+        animation: welcome-reveal 1s ease 1.35s both;
+      }
+      #welcome img {
+        width: min(72vw, 650px);
+        animation: welcome-in .9s ease-out both, welcome-zoom 1s cubic-bezier(.4,0,.7,1) 1.35s forwards;
+      }
+      @keyframes welcome-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes welcome-zoom { to { transform: scale(2.8); filter: blur(6px); } }
+      @keyframes welcome-reveal { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #welcome { display: none; } }
     </style>
   </head>
   <body>
@@ -24,28 +32,13 @@
         <feColorMatrix type="matrix" values="0 0 -0.981 0 1.169  0 0 -0.836 0 1.144  0 0 0 0 1  0 0 0 1 0" />
       </filter>
     </svg>
-    <div id="welcome" aria-label="CHAMPUS introduction">
-      <video id="welcome-video" muted playsinline preload="auto" aria-label="CHAMPUS introduction video">
-        <source src="/media/champus-splash-1080.mp4" type="video/mp4" />
-      </video>
-    </div>
+    <div id="welcome" aria-hidden="true"><img src="/champus-wordmark.png" alt=""></div>
     <script>
-      (() => {
-        const welcome = document.getElementById('welcome');
-        const video = document.getElementById('welcome-video');
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { welcome.remove(); return; }
-        let exiting = false;
-        const exit = () => {
-          if (exiting) return;
-          exiting = true;
-          welcome.classList.add('is-exiting');
-          setTimeout(() => welcome.remove(), 1250);
-        };
-        video.addEventListener('ended', exit, { once: true });
-        video.addEventListener('error', exit, { once: true });
-        video.play().catch(exit);
-        setTimeout(exit, 6500);
-      })();
+      const splash = document.getElementById('welcome');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) splash.remove();
+      splash.addEventListener('animationend', event => {
+        if (event.animationName === 'welcome-reveal') splash.remove();
+      });
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
