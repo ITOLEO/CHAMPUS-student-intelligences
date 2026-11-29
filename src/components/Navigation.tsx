@@ -16,7 +16,6 @@ import {
   LogOut,
   Clock3,
   LogIn,
-  MessageSquare,
   Search,
   Settings,
   UserRound,
@@ -251,7 +250,7 @@ export function Header() {
     };
     const handleKey = (event: KeyboardEvent) => {
       if (statusScreen || authLoading) return;
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      if (workspace && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (popup === "search") search.current?.focus();
         else setPopup("search");
@@ -274,7 +273,7 @@ export function Header() {
       window.removeEventListener("pointerdown", clickOutside);
       window.removeEventListener("keydown", handleKey);
     };
-  }, [popup, statusScreen, authLoading]);
+  }, [popup, statusScreen, authLoading, workspace]);
 
   const toggle = (next: Popup) =>
     setPopup((current) => (current === next ? null : next));
@@ -403,75 +402,65 @@ export function Header() {
           </span>
         )}
         <div className="nav-actions">
-          {workspace ? (
-            <LocalClock />
-          ) : (
-            <Link
-              className="nav-text desktop-feedback"
-              to="/help#feedback"
-              aria-label="Feedback"
-              title="Feedback"
-            >
-              <MessageSquare size={16} />
-              <span>Feedback</span>
-            </Link>
-          )}
-          <div className="nav-search-anchor">
-            <button
-              ref={searchButton}
-              type="button"
-              className="nav-search"
-              aria-label="Search CHAMPUS"
-              title="Search CHAMPUS (Ctrl/Cmd K)"
-              aria-expanded={popup === "search"}
-              aria-controls="header-search"
-              onClick={() => toggle("search")}
-            >
-              <Search size={18} aria-hidden="true" />
-            </button>
-            {popup === "search" && (
-              <form
-                className="header-popup search-popup"
-                id="header-search"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setPopup(null);
-                  navigate(
-                    "/search" +
-                      (query.trim()
-                        ? "?" + new URLSearchParams({ q: query.trim() })
-                        : ""),
-                  );
-                }}
+          {workspace && <LocalClock />}
+          {workspace && (
+            <div className="nav-search-anchor">
+              <button
+                ref={searchButton}
+                type="button"
+                className="nav-search"
+                aria-label="Search CHAMPUS"
+                title="Search CHAMPUS (Ctrl/Cmd K)"
+                aria-expanded={popup === "search"}
+                aria-controls="header-search"
+                onClick={() => toggle("search")}
               >
-                <label htmlFor="quick-search">Search CHAMPUS</label>
-                <div className="search-popup-row">
-                  <input
-                    ref={search}
-                    id="quick-search"
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Skills, pages or opportunities"
-                  />
-                  <button type="submit" className="btn primary">
-                    Search
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  className="icon-btn search-close"
-                  aria-label="Close search"
-                  onClick={() => {
+                <Search size={18} aria-hidden="true" />
+              </button>
+              {popup === "search" && (
+                <form
+                  className="header-popup search-popup"
+                  id="header-search"
+                  onSubmit={(e) => {
+                    e.preventDefault();
                     setPopup(null);
-                    searchButton.current?.focus();
+                    navigate(
+                      "/search" +
+                        (query.trim()
+                          ? "?" + new URLSearchParams({ q: query.trim() })
+                          : ""),
+                    );
                   }}
                 >
-                  <X size={16} />
-                </button>
-              </form>
-            )}
-          </div>
+                  <label htmlFor="quick-search">Search CHAMPUS</label>
+                  <div className="search-popup-row">
+                    <input
+                      ref={search}
+                      id="quick-search"
+                      type="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Skills, pages or opportunities"
+                    />
+                    <button type="submit" className="btn primary">
+                      Search
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="icon-btn search-close"
+                    aria-label="Close search"
+                    onClick={() => {
+                      setPopup(null);
+                      searchButton.current?.focus();
+                    }}
+                  >
+                    <X size={16} />
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
           {!workspace && (
             <button
               ref={theme}

@@ -202,9 +202,10 @@ test("every public feature opens a dedicated page and signed-out visitors can re
   assert.ok(doc.getElementById("landing-title"));
 });
 
-test("feedback stays separate from the help menu and hover is the sidebar default", async () => {
+test("public navbar omits search and feedback and hover is the sidebar default", async () => {
   await go("/features/teacher-dashboard");
-  assert.ok(doc.querySelector('header a[aria-label="Feedback"]'));
+  assert.equal(doc.querySelector('header a[aria-label="Feedback"]'), null);
+  assert.equal(doc.querySelector('header button[aria-label="Search CHAMPUS"]'), null);
   const help = doc.querySelector<HTMLButtonElement>(
     'button[aria-label="Help"]',
   )!;
