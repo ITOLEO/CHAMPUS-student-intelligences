@@ -60,7 +60,7 @@ export function Brand({
             : "CHAMPUS home"
       }
     >
-      <img src="/champus-wordmark.png" alt="" width="112" height="30" />
+      <img src="/champus-wordmark.png" alt="" width="150" height="50" />
       
     </Link>
   );

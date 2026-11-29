@@ -144,8 +144,11 @@ li {
   text-decoration: none;
 }
 .brand img {
-  width: 35px;
-  height: 35px;
+  display: block;
+  width: 150px;
+  height: auto;
+  max-height: 52px;
+  object-fit: contain;
 }
 .main-nav {
   display: flex;
@@ -1344,8 +1347,8 @@ footer {
   justify-content: center;
 }
 .workspace-header .brand img {
-  width: 28px;
-  height: 28px;
+  width: 124px;
+  height: auto;
 }
 .workspace-header-label {
   display: flex;
@@ -1951,8 +1954,8 @@ footer {
     font-size: 1.1rem;
   }
   .brand img {
-    width: 26px;
-    height: 26px;
+    width: 110px;
+    height: auto;
   }
   .nav-actions {
     gap: 5px;
