@@ -11,11 +11,9 @@
     <link rel="icon" href="/champus-wordmark.png" />
     <title>CHAMPUS | From learning to opportunity</title>
     <style>
-      #welcome{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#f7f8fc;overflow:hidden;z-index:9999;}
-      #welcome::backdrop{background:transparent;}
-      #welcome[open]{display:grid;place-items:center;}
+      #welcome{position:fixed;inset:0;margin:0;width:100%;height:100%;background:#f7f8fc;overflow:hidden;z-index:9999;display:grid;place-items:center;transition:opacity 1.25s ease;}
       #welcome video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center;}
-      #welcome.is-exiting{background:transparent;transition:background 1.25s ease;}
+      #welcome.is-exiting{opacity:0;pointer-events:none;}
       #welcome.is-exiting video{transform:scale(1.55);opacity:0;transition:transform 1.25s cubic-bezier(.2,.75,.25,1),opacity 1.25s ease-in;}
       @media(prefers-reduced-motion:reduce){#welcome.is-exiting video{transition:none}}
     </style>
@@ -26,26 +24,25 @@
         <feColorMatrix type="matrix" values="0 0 -0.981 0 1.169  0 0 -0.836 0 1.144  0 0 0 0 1  0 0 0 1 0" />
       </filter>
     </svg>
-    <dialog id="welcome" aria-label="CHAMPUS introduction">
+    <div id="welcome" aria-label="CHAMPUS introduction">
       <video id="welcome-video" muted playsinline preload="auto" aria-label="CHAMPUS introduction video">
         <source src="/media/champus-splash-1080.mp4" type="video/mp4" />
       </video>
-    </dialog>
+    </div>
     <script>
       (() => {
         const welcome = document.getElementById('welcome');
         const video = document.getElementById('welcome-video');
-        if (!welcome.showModal || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { welcome.remove(); return; }
         let exiting = false;
         const exit = () => {
           if (exiting) return;
           exiting = true;
           welcome.classList.add('is-exiting');
-          setTimeout(() => welcome.close(), 1250);
+          setTimeout(() => welcome.remove(), 1250);
         };
         video.addEventListener('ended', exit, { once: true });
         video.addEventListener('error', exit, { once: true });
-        welcome.showModal();
         video.play().catch(exit);
         setTimeout(exit, 6500);
       })();
