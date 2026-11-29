@@ -93,7 +93,7 @@ export function SignIn() {
     <main id="main" className="auth-wrap">
       <section className="auth-box">
         <div className="auth-intro">
-          <img src="/champus.svg" alt="CHAMPUS" width="160" height="42" />
+          <img src="/champus-wordmark.png" alt="CHAMPUS" width="160" height="42" />
           <h1>{title}</h1>
           <p>
             {settingPassword
