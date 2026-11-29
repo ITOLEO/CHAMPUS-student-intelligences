@@ -197,42 +197,13 @@ export function Landing() {
   }, []);
   useEffect(() => {
     const stage = videoStage.current;
-    const header = document.querySelector<HTMLElement>("header.public-header");
-    if (!stage || !header) return;
-    let frame = 0;
-    function paint() {
-      frame = 0;
-      const edge = header!.getBoundingClientRect().bottom;
-      const isVideoCard = window.scrollY >= 64;
-      stage!.toggleAttribute("data-video-card", isVideoCard);
-      header!.toggleAttribute("data-hero-overlay", !isVideoCard);
-      const span = Math.max(1, edge * 1.5);
-      const progress = Math.max(
-        0,
-        Math.min(1, 1 - (stage!.getBoundingClientRect().bottom - edge) / span),
-      );
-      header!.style.setProperty(
-        "--landing-blue",
-        (progress * 100).toFixed(1) + "%",
-      );
-      header!.toggleAttribute("data-blue-nav", progress > 0);
-      header!.toggleAttribute("data-blue-ink", progress >= 0.83);
-    }
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(paint);
-    }
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame) window.cancelAnimationFrame(frame);
-      header.style.removeProperty("--landing-blue");
-      header.removeAttribute("data-hero-overlay");
-      header.removeAttribute("data-blue-nav");
-      header.removeAttribute("data-blue-ink");
+    if (!stage) return;
+    const updateVideoCard = () => {
+      stage.toggleAttribute("data-video-card", window.scrollY >= 64);
     };
+    updateVideoCard();
+    window.addEventListener("scroll", updateVideoCard, { passive: true });
+    return () => window.removeEventListener("scroll", updateVideoCard);
   }, []);
   const active = recommended(s.listings, emptyProfile);
   const chosen = active

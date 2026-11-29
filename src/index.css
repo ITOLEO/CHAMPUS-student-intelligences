@@ -2025,10 +2025,6 @@ footer {
   pointer-events: none;
 }
 .hero-introduction .hero-buttons a { pointer-events: auto; }
-.public-header[data-hero-overlay]:not([data-blue-nav]) {
-  background: transparent;
-  border-bottom-color: transparent;
-}
 .hero-stage video { pointer-events: none; }
 .hero-stage .hero-motion {
   display: block;
@@ -2119,10 +2115,8 @@ footer {
 }
 .landing-statement h2 {
   font-size: clamp(2rem, 3.4vw, 3.25rem);
-  margin-inline: auto;
   max-width: 23ch;
-  text-align: center;
-  text-wrap: balance;
+  text-align: left;
 }
 .landing-statement p,
 .landing-chapter-content > p:not(.overline) {
@@ -3737,26 +3731,4 @@ nav.feature-related {
   .related-sequence[aria-hidden="true"] {
     display: none;
   }
-}
-
-.public-header[data-blue-nav] {
-  background: color-mix(in srgb, #4d63e8 var(--landing-blue), var(--surface));
-}
-.public-header[data-blue-nav] :is(.nav-search, .nav-login) {
-  border: 1px solid var(--line);
-}
-.public-header[data-blue-nav] .nav-search {
-  background: var(--surface);
-}
-.public-header[data-blue-ink] :is(.nav-text, .demo-entry, .nav-utility) {
-  color: white;
-}
-.public-header[data-blue-ink]
-  :is(.nav-text, .nav-utility):is(
-    :hover,
-    :focus-visible,
-    [aria-expanded="true"]
-  ) {
-  color: white;
-  background: rgba(20, 29, 92, 0.4);
 }
