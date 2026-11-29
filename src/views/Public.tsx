@@ -2,7 +2,6 @@ import { Topography } from "../components/Topography";
 import { WorkflowGuide } from "../components/WorkflowGuide";
 import { downwardReveal } from "../components/downwardReveal";
 import { featureGroups, featurePath } from "../components/features";
-import { HoverPhoto } from "../components/HoverPhoto";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -64,7 +63,6 @@ function WorkspaceChapter({
 }) {
   const [primary, ...related] = group.features;
   const Icon = primary.icon;
-  const photo = group.image === "venture-workshop" ? "food-photography" : group.image;
   const chapter = useRef<HTMLElement>(null);
   const [count, setCount] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -143,7 +141,9 @@ function WorkspaceChapter({
           ))}
         </div>
       </div>
-      <HoverPhoto photo={photo} className="chapter-media" lazy />
+      <div className="chapter-media">
+        <img src={`/images/chapter-${group.id}.webp`} alt="" width="990" height="792" loading="lazy" />
+      </div>
     </article>
   );
 }
