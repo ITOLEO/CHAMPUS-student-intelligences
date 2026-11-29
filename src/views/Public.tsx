@@ -14,6 +14,13 @@ import { useStore } from "../data/store";
 import { emptyProfile } from "../data/model";
 import { isClosed, recommended } from "../recommendation/recommendationEngine";
 
+const heroPhrases = [
+  "starts with your goals.",
+  "adapts to industry.",
+  "puts skills to work.",
+  "opens career paths.",
+];
+
 function CategoryFilters({
   value,
   onChange,
@@ -164,6 +171,7 @@ export function Landing() {
     startGuide.current?.querySelectorAll(":scope > div > *").forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
+  const [heroPhrase, setHeroPhrase] = useState(0);
   const videoStage = useRef<HTMLDivElement>(null);
   const statement = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -211,16 +219,20 @@ export function Landing() {
           <video
             className="hero-motion"
             autoPlay
-            onPlay={(event) => event.currentTarget.setAttribute("data-playing", "")}
-            onEnded={(event) => event.currentTarget.removeAttribute("data-playing")}
+            onTimeUpdate={({ currentTarget }) => {
+              if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                setHeroPhrase(Math.floor(currentTarget.currentTime / 5) % heroPhrases.length);
+              }
+            }}
             muted
             playsInline
-            aria-label="Animated CHAMPUS logo"
-            poster="/media/champus-intro.webp"
-          >
-            <source src="/media/champus-clean-5k.mp4" media="(min-width: 1000px), (min-resolution: 2dppx) and (min-width: 768px)" type="video/mp4" />
-            <source src="/media/champus-clean-1080.mp4" type="video/mp4" />
-          </video>
+            aria-label="CHAMPUS campus film"
+            poster="/media/champus-main.webp"
+            src="/media/champus-main.mp4"
+          />
+          <p className="hero-caption">
+            Learning that <span key={heroPhrase}>{heroPhrases[heroPhrase]}</span>
+          </p>
         </div>
         </div>
         <div className="hero-introduction">
