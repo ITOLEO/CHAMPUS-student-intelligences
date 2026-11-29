@@ -179,12 +179,22 @@ export function Landing() {
   useEffect(() => {
     const stage = videoStage.current;
     if (!stage) return;
+    let frame = 0;
     const updateVideoCard = () => {
-      stage.toggleAttribute("data-video-card", window.scrollY >= 64);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const progress = Math.min(1, Math.max(0, window.scrollY / Math.min(360, window.innerHeight * 0.48)));
+        stage.style.setProperty("--video-scroll", progress.toFixed(3));
+      });
     };
     updateVideoCard();
     window.addEventListener("scroll", updateVideoCard, { passive: true });
-    return () => window.removeEventListener("scroll", updateVideoCard);
+    window.addEventListener("resize", updateVideoCard);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateVideoCard);
+      window.removeEventListener("resize", updateVideoCard);
+    };
   }, []);
   const active = recommended(s.listings, emptyProfile);
   const chosen = active

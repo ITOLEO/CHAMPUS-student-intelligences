@@ -1992,16 +1992,12 @@ footer {
   isolation: isolate;
   background: radial-gradient(ellipse at center, #e4e9fc, #d7def3);
 }
-.hero-stage[data-video-card] {
-  clip-path: inset(calc(var(--header-height) + 72px) clamp(12px, 2vw, 40px) 0 round 24px);
-}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-stage[data-video-card] {
-    animation: hero-card-pop 160ms ease-out;
-  }
-  @keyframes hero-card-pop {
-    from { transform: scale(0.985); }
-    to { transform: scale(1); }
+  .hero-stage {
+    transform-origin: center top;
+    transform: translateY(calc(var(--video-scroll, 0) * 18px)) scaleX(calc(1 - var(--video-scroll, 0) * .035)) scaleY(calc(1 - var(--video-scroll, 0) * .28));
+    border-radius: calc(var(--video-scroll, 0) * 22px);
+    will-change: transform, border-radius;
   }
 }
 .landing-hero {
