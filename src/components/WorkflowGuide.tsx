@@ -11,10 +11,11 @@ export function featureEntry(feature: Feature) {
 
 type Feature = (typeof featureGroups)[number]["features"][number];
 
-export function WorkflowGuide({ choices, initial = choices[0], detail = false }: {
+export function WorkflowGuide({ choices, initial = choices[0], detail = false, logoMarquee = false }: {
   choices: Feature[];
   initial?: Feature;
   detail?: boolean;
+  logoMarquee?: boolean;
 }) {
   const [selected, setSelected] = useState(initial);
   const Icon = selected.icon;
@@ -76,6 +77,19 @@ export function WorkflowGuide({ choices, initial = choices[0], detail = false }:
           </div>
         </div>
       </div>
+      {logoMarquee && (
+        <div className="guide-logo-marquee" aria-hidden="true">
+          <div className="guide-logo-track">
+            {[0, 1].map((copy) => (
+              <div className="guide-logo-set" key={copy}>
+                {Array.from({ length: 6 }, (_, index) => (
+                  <img key={index} src="/champus-wordmark.png" alt="" draggable="false" />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -72,6 +72,7 @@ function WorkspaceChapter({
   const chapter = useRef<HTMLElement>(null);
   const [count, setCount] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [imageDrawn, setImageDrawn] = useState(false);
   const length = primary.title.length + primary.description.length;
   useEffect(() => {
     if (!chapter.current || !window.IntersectionObserver || !window.matchMedia)
@@ -83,6 +84,7 @@ function WorkspaceChapter({
       () => {
         setCount(0);
         setPlaying(true);
+        setImageDrawn(true);
         const start = performance.now();
         const tick = (now: number) => {
           const duration = length * 11 + 500;
@@ -128,6 +130,7 @@ function WorkspaceChapter({
       className="landing-chapter"
       ref={chapter}
       data-playing={playing || undefined}
+      data-image-drawn={imageDrawn || undefined}
     >
       <div className="landing-chapter-content">
         <p className="overline">
@@ -149,6 +152,9 @@ function WorkspaceChapter({
       </div>
       <div className="chapter-media">
         <img src={`/images/chapter-${group.id}.webp`} alt="" width="990" height="792" loading="lazy" />
+        <svg className="chapter-drawing-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0.4" y="0.4" width="99.2" height="99.2" rx="4" ry="5" pathLength="1" />
+        </svg>
       </div>
     </article>
   );
@@ -329,7 +335,7 @@ export function Landing() {
           </Link>
         </div>
       </section>
-      <WorkflowGuide choices={guideFeatures} />
+      <WorkflowGuide choices={guideFeatures} logoMarquee />
       <section className="explore-band">
         <div className="wrap">
           <div className="section-head">
