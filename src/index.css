@@ -2022,7 +2022,7 @@ footer {
   padding: 2em calc(4vw + var(--video-scroll, 0) * 2.1vw) calc(5vh + var(--video-scroll, 0) * 5.6dvh);
   background: linear-gradient(transparent, rgb(8 15 30 / 82%));
   color: white;
-  font-size: clamp(1.75rem, 3.6vw, 3.75rem);
+  font-size: clamp(2.5rem, 5.2vw, 6rem);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -.045em;

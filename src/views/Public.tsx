@@ -14,10 +14,10 @@ import { emptyProfile } from "../data/model";
 import { isClosed, recommended } from "../recommendation/recommendationEngine";
 
 const heroPhrases = [
-  "Your path.",
-  "Your pace.",
-  "Your skills.",
-  "Your future.",
+  "path",
+  "pace",
+  "skills",
+  "future",
 ];
 
 function CategoryFilters({
@@ -219,7 +219,7 @@ export function Landing() {
             autoPlay
             onTimeUpdate={({ currentTarget }) => {
               if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                setHeroPhrase(Math.floor(currentTarget.currentTime / 5) % heroPhrases.length);
+                setHeroPhrase(Math.floor(currentTarget.currentTime / 8) % heroPhrases.length);
               }
             }}
             muted
@@ -229,7 +229,7 @@ export function Landing() {
             src="/media/champus-main-full.mp4"
           />
           <p className="hero-caption">
-            <span key={heroPhrase}>{heroPhrases[heroPhrase]}</span>
+            Your <span key={heroPhrase}>{heroPhrases[heroPhrase]}</span>
           </p>
         </div>
         </div>
