@@ -2247,6 +2247,24 @@ footer {
   text-decoration: underline;
   color: var(--indigo);
 }
+.chapter-number {
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing-page) { scroll-snap-type: y proximity; }
+  .landing-workflow > .landing-chapter {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+@media (min-width: 761px) {
+  .landing-workflow > .landing-chapter {
+    min-height: calc(100svh - var(--header-height) - 28px);
+  }
+}
 .landing-workflow {
   display: grid;
   gap: clamp(64px, 10vw, 155px);

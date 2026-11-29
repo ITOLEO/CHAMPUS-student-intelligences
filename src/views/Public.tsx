@@ -57,8 +57,10 @@ const guideFeatures = [
 
 function WorkspaceChapter({
   group,
+  number,
 }: {
   group: (typeof featureGroups)[number];
+  number: number;
 }) {
   const [primary, ...related] = group.features;
   const Icon = primary.icon;
@@ -125,6 +127,7 @@ function WorkspaceChapter({
     >
       <div className="landing-chapter-content">
         <p className="overline">
+          <span className="chapter-number">{String(number).padStart(2, "0")}</span>
           <Icon size={17} /> {group.title}
         </p>
         <h2>{typed(primary.title, 0)}</h2>
@@ -272,8 +275,8 @@ export function Landing() {
           </nav>
         </div>
         <div className="landing-workflow">
-          {featureGroups.map((group) => (
-            <WorkspaceChapter key={group.id} group={group} />
+          {featureGroups.map((group, index) => (
+            <WorkspaceChapter key={group.id} group={group} number={index + 1} />
           ))}
         </div>
       </section>
