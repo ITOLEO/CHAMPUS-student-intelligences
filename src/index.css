@@ -2362,11 +2362,15 @@ footer {
   padding: 2em calc(4vw + var(--video-scroll, 0) * 2.1vw) calc(5vh + var(--video-scroll, 0) * 5.6dvh);
   background: linear-gradient(transparent, rgb(8 15 30 / 82%));
   color: white;
-  font-size: clamp(3rem, 6.6vw, 7.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -.045em;
+  font-family: "Manrope Variable", "Inter Variable", sans-serif;
+  font-size: clamp(3.4rem, 7.5vw, 8rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: .005em;
   pointer-events: none;
+}
+@media (max-width: 600px) {
+  .hero-caption { font-size: clamp(2.6rem, 9vw, 4rem); letter-spacing: 0; }
 }
 .hero-caption span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
