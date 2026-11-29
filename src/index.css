@@ -3701,3 +3701,7 @@ nav.feature-related {
     display: none;
   }
 }
+
+/* The transparent wordmark keeps its exact shape in both themes. */
+:root[data-theme="dark"] .brand img,
+:root[data-theme="dark"] .theme-wordmark { filter: brightness(0) invert(1); }
