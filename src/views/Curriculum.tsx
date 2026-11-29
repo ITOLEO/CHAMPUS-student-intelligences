@@ -388,7 +388,7 @@ function Board({ role, overview }: { role: Role; overview: boolean }) {
           AI advisor
         </Link>
       </nav>
-      {role === "student" && <LearningMilestones />}
+      {role === "student" && <LearningMilestones dial={overview} />}
       {loading ? (
         <Notice>Loading workspace…</Notice>
       ) : error ? (
