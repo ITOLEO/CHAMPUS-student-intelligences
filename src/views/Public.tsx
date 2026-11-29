@@ -14,10 +14,10 @@ import { emptyProfile } from "../data/model";
 import { isClosed, recommended } from "../recommendation/recommendationEngine";
 
 const heroPhrases = [
-  "starts with your goals.",
-  "adapts to industry.",
-  "puts skills to work.",
-  "opens career paths.",
+  "Your path.",
+  "Your pace.",
+  "Your skills.",
+  "Your future.",
 ];
 
 function CategoryFilters({
@@ -226,10 +226,10 @@ export function Landing() {
             playsInline
             aria-label="CHAMPUS campus film"
             poster="/media/champus-main.webp"
-            src="/media/champus-main.mp4"
+            src="/media/champus-main-full.mp4"
           />
           <p className="hero-caption">
-            Learning that <span key={heroPhrase}>{heroPhrases[heroPhrase]}</span>
+            <span key={heroPhrase}>{heroPhrases[heroPhrase]}</span>
           </p>
         </div>
         </div>
