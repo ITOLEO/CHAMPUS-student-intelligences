@@ -185,6 +185,7 @@ export function Landing() {
       frame = requestAnimationFrame(() => {
         const progress = Math.min(1, Math.max(0, window.scrollY / Math.min(360, window.innerHeight * 0.48)));
         stage.style.setProperty("--video-scroll", progress.toFixed(3));
+        document.documentElement.toggleAttribute("data-hero-overlay", window.scrollY < 48);
       });
     };
     updateVideoCard();
@@ -194,6 +195,7 @@ export function Landing() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateVideoCard);
       window.removeEventListener("resize", updateVideoCard);
+      document.documentElement.removeAttribute("data-hero-overlay");
     };
   }, []);
   const active = recommended(s.listings, emptyProfile);

@@ -3702,3 +3702,33 @@ nav.feature-related {
 /* The transparent wordmark keeps its exact shape in both themes. */
 :root[data-theme="dark"] .brand img,
 :root[data-theme="dark"] .theme-wordmark { filter: url("#champus-dark-wordmark"); }
+
+/* The public navigation stays fixed while the hero becomes a shallower card. */
+html:has(.landing-page) .public-header {
+  position: sticky;
+  top: 0;
+  margin-bottom: calc(-1 * var(--header-height));
+  z-index: 40;
+}
+html:has(.landing-page) .hero-stage {
+  position: sticky;
+  top: 0;
+  margin-top: 0;
+}
+html:has(.landing-page) .hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 155px;
+  background: linear-gradient(to bottom, rgb(11 20 38 / 48%), transparent);
+  pointer-events: none;
+}
+html[data-hero-overlay] .public-header {
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+html[data-hero-overlay] .public-header .brand img { filter: url("#champus-dark-wordmark"); }
+html[data-hero-overlay] .public-header :is(.nav-text, .nav-utility, .nav-search, .marketing-link, .brand, .context-divider, .btn.secondary) { color: #fff; }
+html[data-hero-overlay] .public-header .nav-text:hover { background: rgb(255 255 255 / 18%); }
+html[data-hero-overlay] .public-header .nav-login { background: rgb(255 255 255 / 16%); border-color: rgb(255 255 255 / 60%); color: #fff; }
