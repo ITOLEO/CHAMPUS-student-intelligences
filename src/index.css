@@ -3697,7 +3697,7 @@ nav.feature-related {
 /* The public navigation stays fixed while the hero becomes a shallower card. */
 #root:has(.landing-page) { padding-top: 0; }
 .hero-scroll-track { position: relative; isolation: isolate; overflow: clip; }
-.hero-scroll-track .hero-stage { margin-top: 0; border-radius: 30px; }
+.hero-scroll-track .hero-stage { margin-top: 0; border-radius: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-scroll-track { height: calc(100dvh + min(360px, 48dvh)); }
   .hero-scroll-track .hero-stage {
@@ -3705,7 +3705,7 @@ nav.feature-related {
     top: 0;
     clip-path: inset(calc(var(--video-scroll, 0) * (var(--header-height) + 8px))
       calc(var(--video-scroll, 0) * 2.1vw) calc(var(--video-scroll, 0) * 5.6dvh)
-      round calc(30px + var(--video-scroll, 0) * 10px));
+      round calc(var(--video-scroll, 0) * 40px));
   }
 }
 html:has(.landing-page) .hero-stage::after {
