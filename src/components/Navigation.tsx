@@ -60,8 +60,8 @@ export function Brand({
             : "CHAMPUS home"
       }
     >
-      <img src={transparent ? "/champus-mark.svg" : "/champus.svg"} alt="" width="35" height="35" />
-      {!compact && "CHAMPUS"}
+      <img src="/champus-wordmark.svg" alt="" width="112" height="30" />
+      
     </Link>
   );
 }
