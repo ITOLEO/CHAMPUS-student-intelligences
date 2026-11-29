@@ -11,17 +11,13 @@
     <link rel="icon" href="/champus-wordmark.png" />
     <title>CHAMPUS | From learning to opportunity</title>
     <style>
-      #welcome{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;overflow:hidden;z-index:9999;}
+      #welcome{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#f7f8fc;overflow:hidden;z-index:9999;}
       #welcome::backdrop{background:transparent;}
       #welcome[open]{display:grid;place-items:center;}
-      #welcome::before{content:"";position:absolute;inset:0;background:#f7f8fc;z-index:0;opacity:1;animation:welcome-reveal 5.2s ease-in-out both;mask-image:linear-gradient(#000,#000),url('/champus-wordmark.png');mask-repeat:no-repeat,no-repeat;mask-position:center,center;mask-size:100% 100%,min(72vw,760px) auto;mask-composite:exclude;}
-      .welcome-wordmark{position:relative;z-index:1;width:min(72vw,760px);aspect-ratio:2180/721;transform-origin:center;animation:welcome-zoom 5.2s cubic-bezier(.32,0,.18,1) both;}
-      .welcome-wordmark img{display:block;width:100%;height:100%;object-fit:contain;}
-      .welcome-wordmark .welcome-color{animation:welcome-ink 5.2s ease-in-out both;}
-      @keyframes welcome-ink{0%,54%{opacity:1}100%{opacity:0}}
-      @keyframes welcome-zoom{0%,54%{transform:scale(1)}100%{transform:scale(9)}}
-      @keyframes welcome-reveal{0%,54%{opacity:1;mask-size:100% 100%,min(72vw,760px) auto}100%{opacity:0;mask-size:100% 100%,680vw auto}}
-      @media(prefers-reduced-motion:reduce){#welcome::before,.welcome-wordmark,.welcome-wordmark img{animation:none}}
+      #welcome video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center;}
+      #welcome.is-exiting{background:transparent;transition:background 1.25s ease;}
+      #welcome.is-exiting video{transform:scale(1.55);opacity:0;transition:transform 1.25s cubic-bezier(.2,.75,.25,1),opacity 1.25s ease-in;}
+      @media(prefers-reduced-motion:reduce){#welcome.is-exiting video{transition:none}}
     </style>
   </head>
   <body>
@@ -30,15 +26,28 @@
         <feColorMatrix type="matrix" values="0 0 -0.981 0 1.169  0 0 -0.836 0 1.144  0 0 0 0 1  0 0 0 1 0" />
       </filter>
     </svg>
-    <dialog id="welcome" aria-label="CHAMPUS">
-      <div class="welcome-wordmark" aria-hidden="true"><img class="welcome-color" src="/champus-wordmark.png" alt="" /></div>
+    <dialog id="welcome" aria-label="CHAMPUS introduction">
+      <video id="welcome-video" muted playsinline preload="auto" aria-label="CHAMPUS introduction video">
+        <source src="/media/champus-splash-1080.mp4" type="video/mp4" />
+      </video>
     </dialog>
     <script>
       (() => {
-        const welcome=document.getElementById('welcome');
+        const welcome = document.getElementById('welcome');
+        const video = document.getElementById('welcome-video');
         if (!welcome.showModal || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let exiting = false;
+        const exit = () => {
+          if (exiting) return;
+          exiting = true;
+          welcome.classList.add('is-exiting');
+          setTimeout(() => welcome.close(), 1250);
+        };
+        video.addEventListener('ended', exit, { once: true });
+        video.addEventListener('error', exit, { once: true });
         welcome.showModal();
-        setTimeout(() => welcome.close(), 5200);
+        video.play().catch(exit);
+        setTimeout(exit, 6500);
       })();
     </script>
     <div id="root"></div>
