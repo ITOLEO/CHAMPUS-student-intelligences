@@ -2,6 +2,7 @@ import { downwardReveal } from "./downwardReveal";
 import { workspaceLinks } from "./workspaces";
 import { featureGroups, featurePath } from "./features";
 import { railModes } from "./Appearance";
+import { OptionWheel } from "./OptionWheel";
 import { useAppearance, saveSetting } from "../data/appearance";
 import { illustration } from "../data/assets";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -201,6 +202,11 @@ export function Workspace({ children }: { children: ReactNode }) {
       s.roles.some((role) => ["teacher", "reviewer", "curator"].includes(role)),
   );
   const location = useLocation();
+  const wheelActive = Math.max(0, links.findIndex(([to]) => {
+    if (to.includes("?")) return location.pathname === "/opportunities" && location.search.includes("saved=1");
+    if (to === "/opportunities") return location.pathname === to && !location.search.includes("saved=1");
+    return location.pathname === to;
+  }));
   const [railMenu, setRailMenu] = useState(false);
   const controls = useRef<HTMLDivElement>(null);
   const railButton = useRef<HTMLButtonElement>(null);
@@ -268,7 +274,8 @@ export function Workspace({ children }: { children: ReactNode }) {
           id="workspace-nav"
           className={mobileOpen ? "rail-content mobile-open" : "rail-content"}
         >
-          <nav aria-label="Workspace navigation">
+          {rail === "wheel" && <OptionWheel items={links} activeIndex={wheelActive} />}
+          <nav className="standard-workspace-nav" aria-label="Workspace navigation">
             {links.map(([to, label, Icon]) => {
               const isSaved = to.includes("?");
               const selected = isSaved

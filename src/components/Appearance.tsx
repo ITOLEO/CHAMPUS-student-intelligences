@@ -5,6 +5,7 @@ export const railModes = [
   { id: "expanded", label: "Expanded" },
   { id: "collapsed", label: "Collapsed" },
   { id: "hover", label: "Expand on hover" },
+  { id: "wheel", label: "Option wheel" },
 ];
 
 export function ThemeChoices({ preview = false }: { preview?: boolean }) {

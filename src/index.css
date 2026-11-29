@@ -4184,3 +4184,73 @@ html[data-hero-overlay] .public-header .brand img { filter: url("#champus-dark-w
 html[data-hero-overlay] .public-header :is(.nav-text, .nav-utility, .nav-search, .marketing-link, .brand, .context-divider, .btn.secondary) { color: #fff; }
 html[data-hero-overlay] .public-header .nav-text:hover { background: rgb(255 255 255 / 18%); }
 html[data-hero-overlay] .public-header .nav-login { background: rgb(255 255 255 / 16%); border-color: rgb(255 255 255 / 60%); color: #fff; }
+
+/* Alternate workspace navigation keeps the usual routes and bottom controls. */
+.rail-wheel .rail-content > .standard-workspace-nav { display: none; }
+.side .option-wheel {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 280px;
+  overflow: hidden;
+  touch-action: none;
+  perspective: 500px;
+}
+.side .option-wheel button {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: calc(100% - 16px);
+  min-height: 46px;
+  margin-top: -23px;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dim);
+  text-align: left;
+  font-size: .88rem;
+  opacity: var(--wheel-opacity);
+  filter: blur(var(--wheel-blur));
+  transform: translateY(var(--wheel-y)) rotateX(var(--wheel-tilt));
+  transition: transform .28s ease-out, opacity .28s ease-out, filter .28s ease-out, color .28s ease-out;
+}
+.side .option-wheel button.wheel-active {
+  color: var(--indigo);
+  font-weight: 750;
+  font-size: 1.04rem;
+  background: var(--violet);
+  filter: none;
+}
+.side .option-wheel button:hover { color: var(--indigo); }
+.side .option-wheel button[style*="--wheel-opacity: 0;"] { pointer-events: none; }
+@media (min-width: 761px) {
+  .rail-wheel { grid-template-columns: 228px minmax(0, 1fr); }
+  .rail-wheel .side { width: 228px; padding-inline: 8px; }
+  .rail-wheel .rail-bottom a { display: inline-flex; }
+  .rail-wheel .rail-bottom .rail-tool { width: 36px; height: 36px; flex-basis: 36px; }
+}
+@media (max-width: 760px) {
+  .rail-wheel .side .option-wheel { flex: none; height: 340px; min-height: 340px; }
+  .rail-wheel .rail-content.mobile-open { min-height: 410px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side .option-wheel button { transition: none; filter: none; }
+}
+
+.study-timer { width: 100%; margin: 0; padding: 16px; }
+.study-timer-heading { display: flex; align-items: center; gap: 12px; padding-right: 30px; }
+.study-timer-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 11px; color: #fff; background: var(--indigo); }
+.study-timer h2 { margin: 0 0 3px; font-size: 1rem; }
+.study-timer p { margin: 0; color: var(--dim); font-size: .78rem; }
+.study-timer-presets { display: flex; flex-wrap: wrap; gap: 5px; margin: 15px 0 7px; }
+.study-timer-presets button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--dim); font-size: .72rem; }
+.study-timer-presets button[aria-pressed="true"] { border-color: var(--indigo); color: var(--indigo); background: var(--violet); }
+.study-timer-time { display: block; color: var(--ink); font-size: 2.7rem; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.study-timer .study-timer-finished { color: var(--indigo); }
+.study-timer-actions { display: flex; gap: 8px; margin-top: 8px; }
+.study-timer-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: .78rem; }
+.study-timer-actions button:first-child { background: var(--indigo); border-color: var(--indigo); color: var(--surface); }

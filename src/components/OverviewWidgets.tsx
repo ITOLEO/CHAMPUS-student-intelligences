@@ -5,6 +5,7 @@ import { Avatar } from "./Navigation";
 import { useStore } from "../data/store";
 import { FloatingWidget } from "./FloatingWidget";
 import { StudyAudioPlayer } from "./StudyAudioPlayer";
+import { StudyTimer } from "./StudyTimer";
 
 type Forecast = {
   current: { temperature_2m: number; weather_code: number };
@@ -121,6 +122,7 @@ export function OverviewWidgets({ showMusic = false }: { showMusic?: boolean }) 
     <div className="overview-widgets-left">
       <FloatingWidget name="profile" className="floating-profile"><Link to="/profile" className="overview-profile panel" aria-label="Open profile"><Avatar /><span><small>{workspace === "student" ? "Student profile" : "Lecturer profile"}</small><strong>{profile.name || "My profile"}</strong></span></Link></FloatingWidget>
       {showMusic && <FloatingWidget name="music player" className="floating-music"><StudyAudioPlayer /></FloatingWidget>}
+      {showMusic && <FloatingWidget name="study timer" className="floating-timer"><StudyTimer /></FloatingWidget>}
     </div>
     <div className="overview-widgets-right">
       <FloatingWidget name="calendar" className="floating-calendar"><CalendarCard /></FloatingWidget>
